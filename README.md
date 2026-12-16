@@ -6,7 +6,7 @@ An interactive, production-grade portfolio and AI systems lab showcasing full-st
 
 ## Highlights
 
-- **Liquid Glass Design System**: Deep dark mode aesthetics, dynamic ambient light orbs, and glassmorphism with GPU-accelerated backdrop blur.
+- **Lab Notebook Layout**: A light paper-toned page built from monospace `In [n]:` cells, with serif body text, margin notes and `Fig.` captions.
 - **Embedded AI Assistant**: Real-time conversational agent powered by **Google Gemini 3.8 Flash**, equipped with dynamic knowledge routing and developer context grounding.
 - **Live Telemetry & Telemetry Sync**: Integrated live statistics from GitHub repositories, LeetCode algorithmic benchmarks, and social feeds.
 - **Featured System Showcases**:
@@ -169,3 +169,4 @@ Distributed under the MIT License. See [`LICENSE`](LICENSE) for more details.
 - **LinkedIn**: [linkedin.com/in/ajeet-gupta-970478273](https://www.linkedin.com/in/ajeet-gupta-970478273/)
 - **GitHub**: [github.com/gajit9147-dev](https://github.com/gajit9147-dev)
 - **LeetCode**: [leetcode.com/u/COaYLmMANY](https://leetcode.com/u/COaYLmMANY/)
+
