@@ -84,7 +84,7 @@ body.editing .card .ops{display:flex}
 .form-actions button{font:inherit;font-weight:600;border-radius:999px;padding:12px 24px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--ink)}
 .form-actions .save{background:var(--accent);color:#fff;border-color:var(--accent)}
 .hint{color:var(--muted);font-size:.9rem}
-.ph.collage{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr;gap:3px}.ph.collage img:first-child{grid-row:span 2}.ph.collage img{width:100%;height:100%;object-fit:cover}
+.ph.collage{display:grid;gap:3px}.ph.collage.n2{grid-template-columns:1fr 1fr}.ph.collage.n3{grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr}.ph.collage.n3 img:first-child{grid-row:span 2}.ph.collage.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}.ph.collage img{width:100%;height:100%;object-fit:cover}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* rounded floating nav */
@@ -140,7 +140,7 @@ nav.top .wrap{max-width:none;padding:0 clamp(16px,3vw,26px)}
 <label>Title *</label><input id="fTitle" placeholder="e.g. Hackcember '26">
 <label>Date</label><input id="fDate" placeholder="e.g. 29 Dec 2026">
 <label>Place</label><input id="fPlace" placeholder="e.g. Vadodara">
-<label>Photo</label><input id="fImg" type="file" accept="image/*">
+<label>Photos (ek saath kai select kar sakte ho)</label><input id="fImg" type="file" accept="image/*" multiple>
 <label>Note / experience / comment</label><textarea id="fNote" placeholder="Waha kaisa laga, kya seekha..."></textarea>
 <label>Quote (optional)</label><input id="fQuote" placeholder="Ek line jo yaad rahe">
 <div class="form-actions">
@@ -244,7 +244,7 @@ document.getElementById("themeToggle").addEventListener("click",function(){
 });
 
 /* ---- self editor ---- */
-var editingIndex=-1, formImg="";
+var editingIndex=-1, formImg="", formImgs=[];
 document.getElementById("editToggle").addEventListener("click",function(ev){
   ev.preventDefault(); document.body.classList.toggle("editing");
   this.textContent=document.body.classList.contains("editing")?"Done":"Edit";
@@ -261,7 +261,7 @@ document.querySelectorAll(".filters button").forEach(function(b){b.addEventListe
 function openForm(i){
   editingIndex=(typeof i==="number")?i:-1;
   var e=editingIndex>=0?ENTRIES[editingIndex]:{type:"moment",title:"",date:"",place:"",img:"",note:"",quote:""};
-  formImg=e.img||"";
+  formImg=e.img||""; formImgs=(e.imgs||[]).slice();
   document.getElementById("formTitle").textContent=editingIndex>=0?"Edit card":"Add new";
   fType.value=e.type; fTitle.value=e.title; fDate.value=e.date; fPlace.value=e.place;
   fNote.value=e.note; fQuote.value=e.quote||""; fImg.value="";
@@ -271,19 +271,23 @@ function closeForm(){document.getElementById("formLb").classList.remove("open");
 document.getElementById("addBtn").addEventListener("click",function(){openForm()});
 document.getElementById("fCancel").addEventListener("click",closeForm);
 fImg.addEventListener("change",function(){
-  var file=fImg.files[0]; if(!file)return;
-  var img=new Image(), url=URL.createObjectURL(file);
-  img.onload=function(){
-    var scale=Math.min(1,1100/Math.max(img.width,img.height));
-    var c=document.createElement("canvas"); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
-    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    formImg=c.toDataURL("image/jpeg",0.8); URL.revokeObjectURL(url);
-  };
-  img.src=url;
+  var files=Array.prototype.slice.call(fImg.files); if(!files.length)return;
+  var results=[];
+  files.forEach(function(file,idx){
+    var img=new Image(), url=URL.createObjectURL(file);
+    img.onload=function(){
+      var scale=Math.min(1,1000/Math.max(img.width,img.height));
+      var c=document.createElement("canvas"); c.width=Math.round(img.width*scale); c.height=Math.round(img.height*scale);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+      results[idx]=c.toDataURL("image/jpeg",0.78); URL.revokeObjectURL(url);
+      if(results.filter(Boolean).length===files.length){formImg=results[0];formImgs=results.slice(1);}
+    };
+    img.src=url;
+  });
 });
 document.getElementById("fSave").addEventListener("click",function(){
   if(!fTitle.value.trim()){alert("Title likh do pehle");return}
-  var e={type:fType.value,title:fTitle.value.trim(),date:fDate.value.trim(),place:fPlace.value.trim(),img:formImg,note:fNote.value.trim(),quote:fQuote.value.trim()};
+  var e={type:fType.value,title:fTitle.value.trim(),date:fDate.value.trim(),place:fPlace.value.trim(),img:formImg,imgs:formImgs,note:fNote.value.trim(),quote:fQuote.value.trim()};
   if(editingIndex>=0)ENTRIES[editingIndex]=e; else ENTRIES.unshift(e);
   persist(); closeForm(); render(currentFilter);
 });
