@@ -99,6 +99,23 @@ nav.top .wrap{max-width:none;padding:0 clamp(16px,3vw,26px)}
 .mobile-menu a{display:block;padding:13px 16px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--ink)}
 .mobile-menu a:active{background:var(--surface)}
 @media(max-width:640px){.burger{display:block}.nav-links a:not(.cta){display:none}}
+
+/* phone nav fit — all sizes */
+@media(max-width:640px){
+  nav.top{width:calc(100% - 16px)}
+  .nav-in{gap:8px}
+  .wordmark{font-size:.95rem}
+  .nav-links{gap:8px}
+  .theme-toggle{padding:6px 9px;min-height:34px}
+  .nav-links a.cta{padding:6px 12px}
+  .burger{width:40px;height:36px;flex:none}
+}
+@media(max-width:380px){
+  .wordmark{font-size:.88rem}
+  .nav-links a.cta{padding:6px 10px;font-size:.86rem}
+  .theme-toggle{padding:6px 7px}
+}
+html,body{max-width:100%;overflow-x:hidden}
 </style>
 </head>
 <body>
