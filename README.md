@@ -4,6 +4,8 @@ Hi, I'm Ajeet Gupta, a Full-Stack & Generative AI Developer from Vadodara, India
 
 This repo holds my personal portfolio website.
 
+Live site: [ajeetgupta.vercel.app](https://ajeetgupta.vercel.app)
+
 ## What's inside
 
 Everything lives in a single `index.html` — no build step, no framework. It includes:
