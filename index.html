@@ -315,6 +315,8 @@ html.chat-open nav.top{padding-right:var(--chat-sbw,0px)}
 .chat-form input::placeholder{color:var(--faint)}
 .chat-mic{font:inherit;font-size:1rem;background:var(--surface);color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:999px;width:48px;min-height:48px;flex:none}
 .chat-mic.listening{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chat-voice{margin:0;padding:2px 20px 0;color:var(--muted);font-size:.8rem;line-height:1.4}
+.chat-voice[hidden]{display:none}
 .chat-send{font:inherit;font-weight:600;font-size:.92rem;background:var(--ink);color:var(--bg);cursor:pointer;
   border:1px solid var(--ink);border-radius:999px;padding:12px 19px;min-height:48px;flex:none}
 .chat-send:hover{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -785,6 +787,7 @@ html,body{max-width:100%;overflow-x:hidden}
     <button class="chip" type="button">Are you open to internships?</button>
     <button class="chip" type="button">How can I contact you?</button>
   </div>
+  <p class="chat-voice" id="chatVoice" role="status" aria-live="polite" hidden></p>
   <form class="chat-form" id="chatForm">
     <input id="chatInput" type="text" placeholder="Ask in English or Hinglish…" autocomplete="off" aria-label="Ask Ajeet.ai a question">
     <button class="chat-mic" id="chatMic" type="button" aria-label="Ask by voice (TinyASR, on-device)">🎙</button>
@@ -1606,36 +1609,101 @@ m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(
 document.addEventListener("click",function(e){if(m.classList.contains("open")&&!m.contains(e.target)&&e.target!==b){m.classList.remove("open");b.textContent="\u2630";}});
 })();
 </script>
-<script>
-const micBtn=document.getElementById('chatMic'), chatInput=document.getElementById('chatInput');
-let mic=null, listening=false, recog=null;
-function micReset(msg){ listening=false; micBtn.classList.remove('listening'); micBtn.textContent='🎙'; if(msg) chatInput.placeholder=msg; }
+<script type="module">
+/* Voice input for the Ajeet.ai chat. TinyASR runs in this tab (see tinyasr-voice.js), so the
+   audio never leaves the browser: nothing is uploaded to be transcribed. */
+const micBtn = document.getElementById('chatMic');
+const chatInput = document.getElementById('chatInput');
+const chatForm = document.getElementById('chatForm');
+const chatPanel = document.getElementById('chatPanel');
+const voiceNote = document.getElementById('chatVoice');
+const PLACEHOLDER = 'Ask in English or Hinglish…';
+
+let rec = null;          // the recording in progress, if any
+let drop = false;        // this recording ends without sending (panel closed, tab hidden)
+
+function note(text) {
+  voiceNote.textContent = text || '';
+  voiceNote.hidden = !text;
+}
+
+function setPhase(phase) {
+  const listening = phase === 'listening';
+  micBtn.classList.toggle('listening', listening);
+  micBtn.textContent = listening ? '■' : (phase === 'starting' || phase === 'finishing') ? '…' : '🎙';
+  micBtn.setAttribute('aria-pressed', String(listening));
+  micBtn.setAttribute('aria-label', listening ? 'Stop listening' : 'Ask by voice (TinyASR, on-device)');
+  chatInput.placeholder = listening ? 'Bolo… rukne ke liye ■ dabao'
+    : phase === 'starting' ? 'Mic on kar raha hoon…'
+    : phase === 'finishing' ? 'Text likh raha hoon…'
+    : PLACEHOLDER;
+}
+
+/* hand the transcript to the chat the way the Send button does */
+function send(text) {
+  chatInput.value = text;
+  if (typeof chatForm.requestSubmit === 'function') chatForm.requestSubmit();
+  else chatForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+}
+
+/* stop the recording; keep = false throws the transcript away (a closed panel is not a question) */
+function finish(keep) {
+  if (!rec) return;
+  drop = !keep;
+  rec.stop();
+  setPhase('finishing');
+}
+
 micBtn.addEventListener('click', async () => {
-  if (listening) {
-    if (mic) { try{await mic.stop();}catch(e){} }
-    if (recog) { try{recog.stop();}catch(e){} }
-    micReset('Ask in English or Hinglish…'); return;
-  }
-  micBtn.textContent='…'; chatInput.placeholder='Voice load ho raha hai…';
+  if (rec) { finish(true); return; }
+  setPhase('starting');
+  note('');
+  let r = null;
   try {
-    const { createRecognizer, wordsToText } = await import('https://cdn.jsdelivr.net/npm/tinyasr-web@0.5.2/dist/index.js');
-    mic = await createRecognizer({ lang: 'hi' });
-    mic.on('partial', w => { const t=wordsToText(w); if(t) chatInput.value=t; });
-    mic.on('final', w => { const t=wordsToText(w); if(t) chatInput.value=t; });
-    await mic.start();
-    listening=true; micBtn.classList.add('listening'); micBtn.textContent='■';
-    chatInput.placeholder='Bolo… rukne ke liye ■ dabao';
-  } catch(e) {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { micReset('Voice is browser me nahi chala, type karo…'); return; }
-    recog = new SR(); recog.lang='hi-IN'; recog.interimResults=true; recog.continuous=true;
-    recog.onresult = ev => { let t=''; for(const r of ev.results) t+=r[0].transcript; chatInput.value=t; };
-    recog.onerror = () => micReset('Voice nahi chala, type karo…');
-    recog.onend = () => { if(listening) micReset('Ask in English or Hinglish…'); };
-    try { recog.start(); listening=true; micBtn.classList.add('listening'); micBtn.textContent='■'; chatInput.placeholder='Bolo… rukne ke liye ■ dabao'; }
-    catch(e2){ micReset('Voice nahi chala, type karo…'); }
+    const { createRecognizer } = await import('./tinyasr-voice.js');
+    r = await createRecognizer({ lang: 'hi' });
+    rec = r;
+    r.on('state', state => {
+      if (state === 'listening') { setPhase('listening'); note(''); }
+      else if (state === 'silent') note('Mic se awaaz nahi aa rahi — phone me mic allow hai na? Dobara try karo.');
+      else if (state === 'finishing') setPhase('finishing');
+    });
+    r.on('progress', part => {
+      if (rec === r) note('Voice model download ho raha hai: ' + Math.round(part * 100) + '% — abhi bolna shuru kar sakte ho.');
+    });
+    r.on('partial', text => {
+      if (rec === r && text) chatInput.value = text;
+    });
+    r.on('final', text => {
+      const said = drop ? '' : (text || '').trim();
+      const wasCurrent = rec === r;
+      drop = false;
+      if (wasCurrent) rec = null;
+      if (wasCurrent || !rec) setPhase('idle');
+      if (said) { send(said); return; }
+      chatInput.value = '';
+      if (!chatPanel.hidden && wasCurrent) note('Kuch sunai nahi diya — mic ke paas bolke dobara try karo.');
+    });
+    r.on('error', message => {
+      if (rec === r) rec = null;
+      setPhase('idle');
+      note('Voice nahi chala: ' + message);
+    });
+    await r.start();
+  } catch (err) {
+    if (rec === r) rec = null;
+    setPhase('idle');
+    const name = err && err.name ? err.name : '';
+    note(name === 'NotAllowedError'
+      ? 'Mic ki permission nahi mili — browser me allow karke dobara dabao.'
+      : 'Voice nahi chala: ' + (err && err.message ? err.message : err));
+    if (r) r.stop();
   }
 });
+
+/* a recording never outlives the panel or the tab, and closing the panel does not ask a question */
+document.getElementById('chatClose').addEventListener('click', () => finish(false));
+document.addEventListener('visibilitychange', () => { if (document.hidden) finish(false); });
 </script>
 </body>
 </html>
