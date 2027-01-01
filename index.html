@@ -576,6 +576,32 @@ html,body{max-width:100%;overflow-x:hidden}
       </a>
     </div>
 
+    <article class="featured reveal" style="margin-top:clamp(48px,8vh,80px);border-top:1px solid var(--line);padding-top:clamp(36px,6vh,56px)">
+      <div>
+        <p class="kicker"><b>Live demo</b> · speech to text</p>
+        <h3>Talk, and the transcript appears <span class="serif-i">inside your browser</span></h3>
+        <p>Telegram open-sourced TinyASR, a speech recognition model small enough to run on the device
+          instead of a server. I took its WebAssembly build and wired it into this site: press record,
+          speak, and read what it heard. <strong>Your audio never leaves the tab</strong>: the model runs
+          inside it, not on a server of mine.</p>
+        <p>75 languages, English and Hindi included. Choose one, or let the page work out which language
+          you're speaking. The first use of a language downloads its model, about 30 MB, so give it a
+          moment before you talk. On a slow laptop the words can arrive a beat behind you.</p>
+        <div class="proj-links">
+          <a class="text-link" href="tinyasr.html">Open the demo ↗</a>
+          <a class="text-link" href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">The model on GitHub ↗</a>
+        </div>
+      </div>
+      <div>
+        <dl class="meta-table">
+          <div><dt>Model</dt><dd>TinyASR, quantized, about 30 MB per language</dd></div>
+          <div><dt>Runs</dt><dd>In the browser, WebAssembly</dd></div>
+          <div><dt>Licence</dt><dd>Apache 2.0</dd></div>
+          <div><dt>My part</dt><dd>The page and the integration</dd></div>
+        </dl>
+      </div>
+    </article>
+
     <p class="more-line reveal">There's more where that came from — <strong>41 repositories</strong> of
       experiments, hackathon builds and half-finished ideas on
       <a href="https://github.com/gajit9147-dev" target="_blank" rel="noopener">my GitHub</a>.</p>
