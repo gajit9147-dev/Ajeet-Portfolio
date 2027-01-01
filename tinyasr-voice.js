@@ -214,7 +214,7 @@ async function capture(ctx, onPcm) {
 }
 
 export async function createRecognizer(options = {}) {
-  const M = MODELS[options.lang] || MODELS.hi;
+  const M = MODELS[options.lang] || MODELS.en;
   const handlers = { state: [], progress: [], partial: [], final: [], error: [] };
 
   let ctx = null;

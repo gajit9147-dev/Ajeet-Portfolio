@@ -315,6 +315,8 @@ html.chat-open nav.top{padding-right:var(--chat-sbw,0px)}
 .chat-form input::placeholder{color:var(--faint)}
 .chat-mic{font:inherit;font-size:1rem;background:var(--surface);color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:999px;width:48px;min-height:48px;flex:none}
 .chat-mic.listening{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chat-lang{font:inherit;font-size:.72rem;letter-spacing:.04em;background:var(--surface);color:var(--muted);cursor:pointer;border:1px solid var(--line);border-radius:999px;width:44px;min-height:48px;flex:none}
+.chat-lang:hover{color:var(--ink);border-color:var(--ink)}
 .chat-voice{margin:0;padding:2px 20px 0;color:var(--muted);font-size:.8rem;line-height:1.4}
 .chat-voice[hidden]{display:none}
 .chat-send{font:inherit;font-weight:600;font-size:.92rem;background:var(--ink);color:var(--bg);cursor:pointer;
@@ -790,6 +792,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <p class="chat-voice" id="chatVoice" role="status" aria-live="polite" hidden></p>
   <form class="chat-form" id="chatForm">
     <input id="chatInput" type="text" placeholder="Ask in English or Hinglish…" autocomplete="off" aria-label="Ask Ajeet.ai a question">
+    <button class="chat-lang" id="voiceLang" type="button" aria-label="Voice language: English. Tap for Hindi and Hinglish">EN</button>
     <button class="chat-mic" id="chatMic" type="button" aria-label="Ask by voice (TinyASR, on-device)">🎙</button>
     <button class="chat-send" type="submit">Send</button>
   </form>
@@ -1618,7 +1621,26 @@ const chatInput = document.getElementById('chatInput');
 const chatForm = document.getElementById('chatForm');
 const chatPanel = document.getElementById('chatPanel');
 const voiceNote = document.getElementById('chatVoice');
+const langBtn = document.getElementById('voiceLang');
 const PLACEHOLDER = 'Ask in English or Hinglish…';
+
+/* which model the mic uses: English by default, Hindi/Hinglish when he switches */
+let voiceLang = 'en';
+try { const saved = localStorage.getItem('ajeet-voice-lang'); if (saved === 'en' || saved === 'hi') voiceLang = saved; } catch (err) {}
+function paintLang() {
+  langBtn.textContent = voiceLang === 'hi' ? 'हि' : 'EN';
+  const label = voiceLang === 'hi'
+    ? 'Voice language: Hindi and Hinglish. Tap for English'
+    : 'Voice language: English. Tap for Hindi and Hinglish';
+  langBtn.setAttribute('aria-label', label);
+  langBtn.title = label;
+}
+langBtn.addEventListener('click', () => {
+  voiceLang = voiceLang === 'en' ? 'hi' : 'en';
+  try { localStorage.setItem('ajeet-voice-lang', voiceLang); } catch (err) {}
+  paintLang();
+});
+paintLang();
 
 let rec = null;          // the recording in progress, if any
 let drop = false;        // this recording ends without keeping the text (panel closed, tab hidden)
@@ -1666,7 +1688,7 @@ micBtn.addEventListener('click', async () => {
   let r = null;
   try {
     const { createRecognizer } = await import('./tinyasr-voice.js');
-    r = await createRecognizer({ lang: 'hi' });
+    r = await createRecognizer({ lang: voiceLang });
     rec = r;
     r.on('state', state => {
       if (state === 'listening') { setPhase('listening'); note(''); }
@@ -1675,7 +1697,7 @@ micBtn.addEventListener('click', async () => {
       else if (state === 'finishing') setPhase('finishing');
     });
     r.on('progress', part => {
-      if (rec === r) note('Voice model download ho raha hai: ' + Math.round(part * 100) + '% — ek hi baar hota hai, phir saved rehta hai.');
+      if (rec === r) note((voiceLang === 'hi' ? 'Hindi/Hinglish' : 'English') + ' voice model download ho raha hai: ' + Math.round(part * 100) + '% — ek hi baar hota hai, phir saved rehta hai.');
     });
     r.on('partial', text => {
       if (rec === r && text) chatInput.value = text;
