@@ -8,13 +8,14 @@ Live site: [ajeetgupta.vercel.app](https://ajeetgupta.vercel.app)
 
 ## What's inside
 
-Everything lives in a single `index.html` — no build step, no framework. It includes:
+The site is plain HTML, with no build step and no framework. It includes:
 
 - An editorial, human-designed layout with dark and light mode
 - An ASCII-art portrait (yes, the eyes blink)
 - **Ajeet.ai** — a small assistant that answers questions about my projects, skills and availability, in English or Hinglish
 - Featured work: AroyGo, ScamShield, InnerVoice and Project DNA
 - A skills marquee and my journey so far
+- `tinyasr.html`: a live speech-to-text demo that runs [TinyASR](https://github.com/dkaraush/tinyasr) in the browser with WebAssembly. The model downloads from Hugging Face the first time you use a language, and no audio leaves the page
 
 `vercel.json` is there so Vercel serves the page as a static site.
 
