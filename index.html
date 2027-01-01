@@ -1664,15 +1664,14 @@ micBtn.addEventListener('click', async () => {
     r = await createRecognizer({ lang: 'hi' });
     rec = r;
     r.on('state', state => {
-      if (state === 'listening') { setPhase('listening'); note(''); }
-      else if (state === 'silent') note('Mic se awaaz nahi aa rahi — phone me mic allow hai na? Dobara try karo.');
-      else if (state === 'finishing') setPhase('finishing');
+      if (state === 'recording') { setPhase('listening'); note(''); }
+      else if (state === 'transcribing') setPhase('finishing');
     });
     r.on('progress', part => {
-      if (rec === r) note('Voice model download ho raha hai: ' + Math.round(part * 100) + '% — abhi bolna shuru kar sakte ho.');
-    });
-    r.on('partial', text => {
-      if (rec === r && text) chatInput.value = text;
+      if (rec !== r) return;
+      note(part.phase === 'model'
+        ? 'Voice model download ho raha hai: ' + Math.round(part.done * 100) + '% — ek hi baar hota hai, abhi bolte raho.'
+        : 'Text likh raha hoon… ' + Math.round(part.done * 100) + '%');
     });
     r.on('final', text => {
       const said = drop ? '' : (text || '').trim();
@@ -1680,7 +1679,7 @@ micBtn.addEventListener('click', async () => {
       drop = false;
       if (wasCurrent) rec = null;
       if (wasCurrent || !rec) setPhase('idle');
-      if (said) { send(said); return; }
+      if (said) { note(''); chatInput.value = said; chatInput.focus(); return; }
       chatInput.value = '';
       if (!chatPanel.hidden && wasCurrent) note('Kuch sunai nahi diya — mic ke paas bolke dobara try karo.');
     });
