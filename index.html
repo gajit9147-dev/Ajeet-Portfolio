@@ -1622,6 +1622,16 @@ const PLACEHOLDER = 'Ask in English or Hinglish…';
 let rec = null;          // the recording in progress, if any
 let drop = false;        // this recording ends without sending (panel closed, tab hidden)
 
+/* the browser's own error text, said in words that tell him what to do */
+function friendly(message) {
+  const m = String(message || '');
+  if (/decode audio/i.test(m)) return 'Recording theek se save nahi hui — dobara try karo.';
+  if (/MediaRecorder/i.test(m)) return 'Mic se record nahi ho paya — dobara try karo.';
+  if (/awaaz nahi aayi|khaali/i.test(m)) return 'Mic se awaaz nahi aayi — mic ke paas bolke dobara try karo.';
+  if (/not ready|did not start|WebAssembly|cannot/i.test(m)) return 'Voice engine start nahi hua — page refresh karke dobara try karo.';
+  return 'Voice nahi chala: ' + m;
+}
+
 function note(text) {
   voiceNote.textContent = text || '';
   voiceNote.hidden = !text;
@@ -1686,7 +1696,7 @@ micBtn.addEventListener('click', async () => {
     r.on('error', message => {
       if (rec === r) rec = null;
       setPhase('idle');
-      note('Voice nahi chala: ' + message);
+      note(friendly(message));
     });
     await r.start();
   } catch (err) {
@@ -1695,7 +1705,7 @@ micBtn.addEventListener('click', async () => {
     const name = err && err.name ? err.name : '';
     note(name === 'NotAllowedError'
       ? 'Mic ki permission nahi mili — browser me allow karke dobara dabao.'
-      : 'Voice nahi chala: ' + (err && err.message ? err.message : err));
+      : friendly(err && err.message ? err.message : String(err)));
     if (r) r.stop();
   }
 });
