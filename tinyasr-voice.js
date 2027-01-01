@@ -182,15 +182,20 @@ function recorderFor(stream) {
 /* The clip as 16 kHz mono float audio, the rate the model was trained on. */
 async function to16k(blob) {
   const raw = await blob.arrayBuffer();
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  const dec = new Ctx();
-  let audio;
+  /* An OfflineAudioContext decodes without an output device and without a user gesture. A plain
+     AudioContext can stay suspended on a phone (and then never calls back), and it needs a
+     gesture that the Stop tap may no longer provide. */
+  let audio = null;
   try {
-    audio = await dec.decodeAudioData(raw);
-  } finally {
-    try { dec.close(); } catch (err) {}
+    audio = await new OfflineAudioContext(1, 1, 16000).decodeAudioData(raw.slice(0));
+  } catch (err) { audio = null; }
+  if (!audio) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    const dec = new Ctx();
+    try { audio = await dec.decodeAudioData(raw); } finally { try { dec.close(); } catch (err) {} }
   }
   if (!audio || !audio.duration) throw new Error("the recording was empty");
+  if (audio.numberOfChannels === 1 && audio.sampleRate === 16000) return audio.getChannelData(0).slice();
   const frames = Math.max(1, Math.ceil(audio.duration * 16000));
   const off = new OfflineAudioContext(1, frames, 16000);
   const src = off.createBufferSource();
@@ -283,6 +288,8 @@ export async function createRecognizer(options = {}) {
     fail(message) {
       emit("error", message);
       releaseStream();
+      const pending = once.get("filedone");
+      if (pending) { once.delete("filedone"); pending(null); }
     },
 
     async start() {
@@ -291,9 +298,14 @@ export async function createRecognizer(options = {}) {
         throw new Error("the microphone needs the page served over https");
       }
       emit("state", "mic");
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
-      });
+      /* Raw audio: the model was trained on it, and a phone's noise suppression and gain
+         control chew up speech that a small model needs. Ask for it, fall back to plain audio. */
+      const wanted = { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 };
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: wanted });
+      } catch (err) {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
       recorder = recorderFor(stream);
       if (!recorder) {
         releaseStream();
@@ -324,7 +336,10 @@ export async function createRecognizer(options = {}) {
         if (peak < 0.0005) throw new Error("mic se awaaz nahi aayi (recording bilkul khaali hai)");
         await warmUp();
         if (!modelReady) throw new Error("the speech model is not ready yet");
-        const done = new Promise(resolve => once.set("filedone", resolve));
+        const done = new Promise(resolve => {
+          once.set("filedone", resolve);
+          setTimeout(() => { if (once.get("filedone") === resolve) { once.delete("filedone"); resolve(null); } }, 120000);
+        });
         w.postMessage({ type: "file", file: M.file, x, lang: M.code }, [x.buffer]);
         await done;
       } catch (err) {
