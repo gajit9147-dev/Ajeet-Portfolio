@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" id="themeColor" content="#fbfbfa">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("ajeet-theme"); } catch(e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+  document.documentElement.style.colorScheme = t;
+})();
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ajeet Gupta — Full-Stack & Generative AI Developer">
+<meta property="og:description" content="Building AroyGo — QR ordering for small restaurants. Projects, gallery and achievements.">
+<meta property="og:url" content="https://ajeet-portfolio-e3c3.vercel.app/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23171713'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='%23fbfbfa' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+
+<title>Ajeet Gupta — Full-Stack &amp; Generative AI Developer</title>
+<meta name="description" content="Ajeet Gupta is a full-stack and generative AI developer in Vadodara, building AroyGo — QR ordering for small restaurants. ScamShield, InnerVoice, and other shipped work.">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#fbfbfa; --surface:#f1f1ec; --ink:#171713; --muted:#5a5a53; --faint:#83837a;
+  --line:#e0e0d8; --accent:#1e3fd8; --accent-soft:rgba(30,63,216,.07);
+  --plate:#14161d; --plate-ink:#e9e7dc; --plate-line:#14161d; --plate-dim:#9a9daa;
+  --ease:cubic-bezier(.22,.61,.21,1);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1013; --surface:#191a1f; --ink:#ecebe5; --muted:#a8a89f; --faint:#7d7d76;
+    --line:#2a2b31; --accent:#93a5ff; --accent-soft:rgba(147,165,255,.10);
+    --plate:#191b23; --plate-ink:#e9e7dc; --plate-line:#2e303a; --plate-dim:#8f92a1;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1013; --surface:#191a1f; --ink:#ecebe5; --muted:#a8a89f; --faint:#7d7d76;
+  --line:#2a2b31; --accent:#93a5ff; --accent-soft:rgba(147,165,255,.10);
+  --plate:#191b23; --plate-ink:#e9e7dc; --plate-line:#2e303a; --plate-dim:#8f92a1;
+}
+body,nav.top,section,footer,.flow,.portrait-plate,.row,.rec-row,.btn,.copy-btn,.theme-toggle{
+  transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.serif-i{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0}
+
+/* ---------- nav ---------- */
+nav.top{position:fixed;inset:0 0 auto 0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.top.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.wordmark{font-weight:700;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.wordmark span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,3.5vw,34px);font-size:.92rem;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--muted);padding:8px 0;position:relative;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1.5px;background:var(--accent);transition:right .28s var(--ease)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{right:0}
+.nav-links a.cta{color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 16px;transition:border-color .2s,background .2s}
+.nav-links a.cta::after{display:none}
+.nav-links a.cta:hover{border-color:var(--ink);background:var(--surface)}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;font:inherit;font-family:"IBM Plex Mono",monospace;
+  font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  background:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer}
+.theme-toggle:hover{color:var(--ink);border-color:var(--ink)}
+.theme-toggle svg{flex:none}
+.theme-toggle .icon-sun{display:none}
+:root[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+:root[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+@media(max-width:640px){.nav-links a.hide-s{display:none}.nav-links{gap:14px}
+  .theme-toggle{padding:7px 10px}.theme-toggle .toggle-label{display:none}}
+
+/* ---------- hero ---------- */
+header{padding:calc(64px + clamp(48px,9vh,104px)) 0 clamp(64px,10vh,120px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;font-family:"IBM Plex Mono",monospace;
+  font-size:.8rem;color:var(--muted);letter-spacing:.02em;margin-bottom:clamp(28px,5vh,52px)}
+.hero-meta .dot{width:7px;height:7px;border-radius:50%;background:#1f9d63;display:inline-block;margin-right:8px;vertical-align:1px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(36px,6vw,88px);align-items:start}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:500;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+h1{font-size:clamp(2.9rem,6.4vw,5.6rem);font-weight:800;line-height:1.04;letter-spacing:-.035em}
+h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+h1 .line>span{display:block}
+html.js h1 .line>span{transform:translateY(110%);animation:rise 1s var(--ease) forwards}
+html.js h1 .line:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{to{transform:translateY(0)}}
+h1 .serif-i{font-size:.92em;font-weight:500;color:var(--muted)}
+.lead{margin-top:32px;font-size:clamp(1.08rem,1.6vw,1.25rem);line-height:1.6;color:var(--muted);max-width:34em}
+.lead strong{color:var(--ink);font-weight:600}
+.lead a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--bg);text-decoration:none;
+  font-weight:600;font-size:.96rem;padding:14px 26px;border-radius:999px;min-height:50px;
+  transition:background .25s,transform .25s var(--ease)}
+.btn svg{transition:transform .25s var(--ease)}
+.btn:hover{background:var(--accent);color:#fff}
+.btn:hover svg{transform:translateY(2px)}
+.text-link{font-weight:600;font-size:.96rem;text-decoration:none;color:var(--muted);padding:10px 0;position:relative;transition:color .2s}
+.text-link::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:1.5px;background:var(--accent);transition:right .28s var(--ease)}
+.text-link:hover{color:var(--ink)}
+.text-link:hover::after{right:0}
+
+.portrait-col{margin-top:clamp(0px,4vh,44px)}
+.portrait-plate{border-radius:6px;overflow:hidden;background:var(--plate);border:1px solid var(--plate-line);
+  aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;padding:20px 18px;
+  container-type:inline-size}
+.ascii{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:7px;
+  font-size:calc((100cqw - 20px)/43.5);line-height:.98;letter-spacing:0;white-space:pre;
+  color:var(--plate-ink);user-select:none;-webkit-user-select:none}
+.ascii-replay{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--faint);
+  background:none;border:none;cursor:pointer;padding:4px 0;text-decoration:underline;
+  text-underline-offset:3px;text-decoration-color:var(--line)}
+.ascii-replay:hover{color:var(--accent)}
+.portrait-cap{display:flex;justify-content:space-between;gap:14px;margin-top:12px;
+  font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--faint)}
+.portrait-cap .serif-i{font-size:.95rem;color:var(--muted)}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,10vh,116px) 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px;margin-bottom:clamp(36px,6vh,60px)}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--accent);font-weight:500}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700;letter-spacing:-.025em;line-height:1.12}
+.sec-head .note{margin-left:auto;color:var(--faint);font-size:.92rem}
+@media(max-width:640px){.sec-head .note{margin-left:0;width:100%}}
+
+html.js .reveal{transform:translateY(18px);transition:transform .75s var(--ease);transition-delay:var(--d,0s)}
+html.js .reveal.in{transform:none}
+
+/* featured project */
+.featured{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:860px){.featured{grid-template-columns:1fr}}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.kicker b{color:var(--accent);font-weight:500}
+.featured h3{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.featured h3 .serif-i{font-weight:500;color:var(--muted);font-size:.94em}
+.featured p{color:var(--muted);margin-top:20px;max-width:36em}
+.featured p strong{color:var(--ink);font-weight:600}
+.proj-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px}
+.meta-table{border-top:1px solid var(--line)}
+.meta-table div{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.94rem}
+.meta-table dt{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.meta-table dd{color:var(--muted)}
+.meta-table dd strong{color:var(--ink);font-weight:600}
+.flow{margin-top:34px;background:var(--surface);border-radius:6px;padding:22px 24px}
+.flow .flow-title{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.flow ol{list-style:none;display:grid;gap:0}
+.flow li{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem;color:var(--muted)}
+.flow li:last-child{border-bottom:none}
+.flow li b{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--accent);font-weight:500;flex:none;width:22px}
+.flow li strong{color:var(--ink);font-weight:600}
+
+/* project index rows */
+.index{margin-top:clamp(48px,8vh,80px);border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:clamp(14px,3vw,36px);
+  padding:30px 14px;margin:0 -14px;border-bottom:1px solid var(--line);text-decoration:none;
+  transition:background .25s;border-radius:4px}
+.row:hover{background:var(--surface)}
+.row .idx{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--faint);padding-top:6px}
+.row h3{font-size:clamp(1.35rem,2.6vw,1.7rem);font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row h3 .ctx{font-family:"IBM Plex Mono",monospace;font-size:.74rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:3px 11px}
+.row p{color:var(--muted);margin-top:9px;max-width:44em;font-size:.99rem}
+.row p strong{color:var(--ink);font-weight:600}
+.row .stack{margin-top:14px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--faint)}
+.row .arrow{align-self:start;padding-top:8px;color:var(--faint);transition:transform .3s var(--ease),color .3s}
+.row:hover .arrow{transform:translate(3px,-3px);color:var(--accent)}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .idx{display:none}}
+.more-line{margin-top:26px;color:var(--muted);font-size:.97rem}
+.more-line a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:1.5px;text-underline-offset:4px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+.about-grid .prose p{color:var(--muted);margin-bottom:20px;max-width:38em;font-size:1.05rem}
+.about-grid .prose p strong{color:var(--ink);font-weight:600}
+.about-grid .prose .big{font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.45;color:var(--ink);font-weight:500;letter-spacing:-.015em}
+.about-grid .prose .big .serif-i{color:var(--accent)}
+
+/* now */
+.now-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:860px){.now-grid{grid-template-columns:1fr}}
+.now-grid .prose p{color:var(--muted);margin-bottom:20px;max-width:38em;font-size:1.05rem}
+.now-grid .prose p strong{color:var(--ink);font-weight:600}
+.now-grid .prose .big{font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.45;color:var(--ink);font-weight:500;letter-spacing:-.015em}
+.now-grid .prose .big .serif-i{color:var(--accent)}
+.principles{margin-top:clamp(44px,7vh,68px);border-top:1px solid var(--line);padding-top:28px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:760px){.principles{grid-template-columns:1fr;gap:20px}}
+.principles .p-no{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--accent);margin-bottom:8px}
+.principles p{font-size:1.12rem;font-weight:550;letter-spacing:-.01em;line-height:1.4}
+.principles p span{display:block;margin-top:6px;font-size:.94rem;font-weight:400;color:var(--muted);letter-spacing:0}
+
+/* recognition rows */
+.rec{border-top:1px solid var(--line)}
+.rec-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,3vw,40px);
+  padding:22px 14px;margin:0 -14px;border-bottom:1px solid var(--line);align-items:baseline;transition:background .25s;border-radius:4px}
+.rec-row:hover{background:var(--surface)}
+.rec-row .when{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--faint)}
+.rec-row h3{font-size:1.08rem;font-weight:650;letter-spacing:-.01em}
+.rec-row p{color:var(--muted);font-size:.96rem}
+@media(max-width:720px){.rec-row{grid-template-columns:1fr;gap:4px}}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px)}
+@media(max-width:760px){.tools{grid-template-columns:1fr}}
+.tools h3{font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:500;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tools ul{list-style:none}
+.tools li{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.99rem}
+.tools li strong{color:var(--ink);font-weight:600}
+.tools li:last-child{border-bottom:none}
+
+/* skills marquee — the full resume list, drifting slowly between hairlines */
+.skills-marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:18px 0;margin-bottom:clamp(36px,6vh,56px);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marqueeDrift 46s linear infinite}
+.skills-marquee:hover .marquee-track,.skills-marquee:focus-within .marquee-track{animation-play-state:paused}
+.marquee-group{display:flex;align-items:baseline;gap:34px;padding-right:34px;flex:none}
+.marquee-group span{font-family:"IBM Plex Mono",monospace;font-size:.92rem;font-weight:500;
+  letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.marquee-group span::after{content:"·";color:var(--accent);margin-left:34px}
+.marquee-group span:last-child::after{margin-left:34px}
+@keyframes marqueeDrift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  .skills-marquee{-webkit-mask-image:none;mask-image:none}
+  .marquee-track{width:auto;flex-wrap:wrap}
+  .marquee-group{flex-wrap:wrap;gap:10px 26px;padding-right:0}
+  .marquee-group[aria-hidden="true"]{display:none}
+  .marquee-group span{white-space:normal}
+  .marquee-group span::after{margin-left:26px}
+}
+
+/* contact */
+.contact{padding-bottom:clamp(72px,12vh,140px)}
+.contact .big-line{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;max-width:14em}
+.contact .big-line .serif-i{font-weight:500;color:var(--accent)}
+.contact p{color:var(--muted);margin-top:24px;max-width:36em;font-size:1.05rem}
+.email-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:44px}
+.email-link{font-size:clamp(1.25rem,3.6vw,2rem);font-weight:700;letter-spacing:-.02em;text-decoration:none;
+  border-bottom:2px solid var(--accent);padding-bottom:3px;word-break:break-all;transition:color .2s}
+.email-link:hover{color:var(--accent)}
+.copy-btn{font:inherit;font-size:.9rem;font-weight:600;color:var(--muted);background:none;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;padding:9px 18px;min-height:42px;transition:color .2s,border-color .2s}
+.copy-btn:hover{color:var(--ink);border-color:var(--ink)}
+.social-row{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:40px}
+
+/* Ajeet.ai chat */
+.chat-fab{position:fixed;right:clamp(16px,3vw,28px);z-index:60;display:inline-flex;align-items:center;gap:9px;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  font:inherit;font-weight:600;font-size:.94rem;background:var(--ink);color:var(--bg);border:1px solid var(--ink);
+  border-radius:999px;padding:13px 20px;min-height:50px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.18);
+  transition:background .25s,color .25s,transform .25s var(--ease)}
+.chat-fab:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-2px)}
+.chat-fab .dot{width:8px;height:8px;border-radius:50%;background:#1f9d63;flex:none}
+/* while Ajeet.ai is open the page behind it must not scroll at all */
+html.chat-open,body.chat-open{overflow:hidden;overscroll-behavior:none}
+body.chat-open{position:fixed;left:0;right:0;width:100%;padding-right:var(--chat-sbw,0px)}
+html.chat-open nav.top{padding-right:var(--chat-sbw,0px)}
+.chat-panel{position:fixed;right:clamp(16px,3vw,28px);z-index:61;width:min(392px,calc(100vw - 32px));
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  overscroll-behavior:contain;
+  box-shadow:0 24px 60px rgba(0,0,0,.22);display:flex;flex-direction:column;height:min(640px,calc(100dvh - 96px))}
+.chat-panel[hidden]{display:none}
+.chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.chat-head h2{font-size:1.25rem;letter-spacing:-.02em}
+.chat-head h2 .serif-i{color:var(--accent)}
+.chat-head p{color:var(--muted);font-size:.88rem;margin-top:2px}
+.chat-close{font:inherit;font-size:1.15rem;line-height:1;color:var(--muted);background:none;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;width:36px;height:36px;flex:none}
+.chat-close:hover{color:var(--ink);border-color:var(--ink)}
+.chat-log{overflow-y:auto;padding:18px 20px 8px;display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-height:150px;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.msg{max-width:88%;font-size:.95rem;line-height:1.55;padding:11px 14px;border-radius:12px;white-space:pre-wrap;word-break:break-word}
+.msg a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.msg.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
+.msg.typing{display:inline-flex;gap:5px;align-items:center;padding:15px 16px}
+.msg.typing span{width:7px;height:7px;border-radius:50%;background:var(--faint);animation:typingBounce 1.1s ease-in-out infinite}
+.msg.typing span:nth-child(2){animation-delay:.15s}
+.msg.typing span:nth-child(3){animation-delay:.3s}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-4px);opacity:1}}
+.stream-cursor{color:var(--accent);margin-left:1px;animation:cursorBlink .8s steps(1) infinite}
+@keyframes cursorBlink{50%{opacity:0}}
+.chat-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px 4px}
+.chat-chips[hidden]{display:none}
+.chip{font:inherit;font-size:.84rem;font-weight:550;color:var(--muted);background:none;cursor:pointer;
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;min-height:36px;transition:color .2s,border-color .2s}
+.chip:hover{color:var(--accent);border-color:var(--accent)}
+.chat-form{display:flex;gap:10px;padding:14px 16px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chat-form input{flex:1;min-width:0;font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:12px 17px;min-height:48px}
+.chat-form input::placeholder{color:var(--faint)}
+.chat-mic{font:inherit;font-size:1rem;background:var(--surface);color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:999px;width:48px;min-height:48px;flex:none}
+.chat-mic.listening{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chat-voice{margin:0;padding:2px 20px 0;color:var(--muted);font-size:.8rem;line-height:1.4}
+.chat-voice[hidden]{display:none}
+.chat-send{font:inherit;font-weight:600;font-size:.92rem;background:var(--ink);color:var(--bg);cursor:pointer;
+  border:1px solid var(--ink);border-radius:999px;padding:12px 19px;min-height:48px;flex:none}
+.chat-send:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:640px){.chat-panel{right:16px;left:16px;width:auto}.chip{font-size:.8rem;padding:6px 11px;min-height:34px}.chat-chips{gap:7px;padding:8px 16px 2px}}
+
+footer{border-top:1px solid var(--line);padding:28px 0 calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.foot{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center;
+  font-size:.88rem;color:var(--faint)}
+.foot .mono{font-size:.8rem}
+.foot a{color:var(--muted);text-decoration:none;padding:6px 0}
+.foot a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .reveal,html.js h1 .line>span{opacity:1;transform:none}
+}
+
+/* rounded floating nav */
+nav.top{inset:8px auto auto 50%;transform:translateX(-50%);width:min(860px,calc(100% - 16px));border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 34px rgba(0,0,0,.08)}
+nav.top .wrap{max-width:none;padding:0 clamp(16px,3vw,26px)}
+.nav-in{height:50px}
+
+/* hamburger menu (mobile) */
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:999px;width:42px;height:38px;cursor:pointer;color:var(--ink);font-size:18px;line-height:1}
+.mobile-menu{display:none;position:fixed;top:66px;left:50%;transform:translateX(-50%);width:min(860px,calc(100% - 16px));z-index:49;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.14);padding:10px}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:13px 16px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--ink)}
+.mobile-menu a:active{background:var(--surface)}
+@media(max-width:640px){.burger{display:block}.nav-links a:not(.cta){display:none}}
+
+/* phone nav fit — all sizes */
+@media(max-width:640px){
+  nav.top{width:calc(100% - 16px)}
+  .nav-in{gap:8px}
+  .wordmark{font-size:.95rem}
+  .nav-links{gap:8px}
+  .theme-toggle{padding:6px 9px;min-height:34px}
+  .nav-links a.cta{padding:6px 12px}
+  .burger{width:40px;height:36px;flex:none}
+}
+@media(max-width:380px){
+  .wordmark{font-size:.88rem}
+  .nav-links a.cta{padding:6px 10px;font-size:.86rem}
+  .theme-toggle{padding:6px 7px}
+}
+html,body{max-width:100%;overflow-x:hidden}
+</style>
+</head>
+<body>
+
+<nav class="top" id="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#top">Ajeet Gupta<span>.</span></a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#about" class="hide-s">About</a>
+      <a href="#now" class="hide-s">Now</a>
+      <a href="#recognition" class="hide-s">Recognition</a>
+      <a href="gallery.html">Gallery</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span class="toggle-label" id="themeLabel">Dark</span>
+      </button>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="#work">Work</a><a href="#about">About</a><a href="#now">Now</a><a href="#recognition">Recognition</a><a href="gallery.html">Gallery</a><a href="#contact">Contact</a></div>
+
+<header id="top">
+  <div class="wrap">
+    <div class="hero-meta">
+      <span><span class="dot" aria-hidden="true"></span>Open to internships &amp; collaborations</span>
+      <span>Vadodara, India</span>
+      <span id="localTime" aria-label="Current time in Vadodara"></span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Full-Stack &amp; Generative AI Developer</p>
+        <h1>
+          <span class="line"><span>Ajeet Gupta</span></span>
+          <span class="line"><span class="serif-i">builds &amp; ships.</span></span>
+        </h1>
+        <p class="lead">I'm a B.Tech CSE (AI &amp; ML) student in my 4th semester. Right now I'm building
+          <a href="https://www.aroygo.co.in" target="_blank" rel="noopener">AroyGo</a> — QR ordering for small
+          restaurants that can't afford commission-heavy platforms. Before that: an AI scam-detection service
+          measured at <strong>98.4% precision</strong>, and a notes platform that's been live and maintained
+          in production. I like software that's <strong>finished, tested, and honest about its limits</strong>.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#work">See selected work
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg></a>
+          <a class="text-link" href="https://github.com/gajit9147-dev" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="text-link" href="https://www.linkedin.com/in/ajeetgupta-dev/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <figure class="portrait-col">
+        <div class="portrait-plate">
+          <pre class="ascii" id="asciiPortrait" role="img" aria-label="ASCII art portrait of Ajeet Gupta">
+
+
+                               ..::.::-::::.
+                           .-=====--======---=--:::--:==.
+                        :=+++=--=----::::::--===-==--=+==-:..
+                     .-+++-::--=--::::::--::::::--:..:=--++==-.
+                   .=++--..:----:::--:-::....   .    .-...-++===-
+                ::=++-.-:-. .----==-::.             ....    ..:++=-.
+             ..+*++-:-::. .   :=++=--....                      .++===.
+           .-+++=---+=:.:-:..:++==-:.............:.            .::=++=-:
+          :++=---=+==-:--.. .:::--:.  ..        .:--:           ..:--=+=-
+        .-=------:...:-:  .-. :--:....             :-.  ...  .. ....::----
+       .+=-=--::..::..    :++::-:.                   .:. .::  :---:::.::.-
+      :+=-::...:::.      .:=+==-:..                .. .:.:::    .:-... .::
+     .===---::.         .....:::-:.                 .. .. .::    .:..::.:.
+      -=-:..             .:. ..:-:..                        ..   ... .-:-
+      ---.  .             .::.:--:.  ......            .          :::.:.=:
+      .:..   .             .. ...   :::::::...    .     .          ...-::-
+        ::. ....         ...      .-::::::::::......      ..        .-=::-
+        .=: . ...    .          ..:::--------::...... . . .::.     ..-:::-
+         --. .    .:...    .:-----=-----------::::..........::::.  .....-.
+         .-:...  .-===---=+*********+++=====-----::::::::::--====: ...::-
+          --... .:+*******+*****+++****+++++++======---:-:---=+*++: ...-:
+          .=:::::=#####*+=--::....::===++***+++++==-:......:::=##*+...::
+           .--.::*%###*+==--:::..  ..:--=+++++++=-::.      .::-+#%#:.::
+            .-::-%@%%#**+++**++==-::::::-=====+=--::...:--====++*%%-:-
+             :--=@@%%#*****+++++=---------====+==------==++*****#%@=-.
+              --+@@%%#**+=+++==-::.::::--+**+++=---::::--==++*##%%@+:
+             =*=*@@%%*+=----:    :. .:--=*#**++=--:. .   .:-==+*#%@*
+            -#%*#@@%#*+===--=:...-:.:-==+##****=--:.:-   .=-:--=*%@#*:
+            :=-*%@@%######*+==---:-==+++#####***+==--:::--==**+**#@%*=
+             =+#%@@%%%%%%#**+====+++***###%%%##***+==----===+*###%@@+:
+             -#*@@@%%%@@@%%#####***######%@@%#%%*****++++***#%%%%%%@#.
+             :#+@@@%%%%%@@%%%#####%#####%@@@%%%%%*******###%%%%%%%%@#:
+             .#*%@@@%%%%@@@%%%%%%##*+*#%%%%%##%%%%#++**###%%%%%%%%%@#:
+             .#*%@%%%@@@@%%%%%###*++*%%%#*****###%%#++**#####%%%%%%@*.
+              =##%%%%%%%%%#####**++*##*=:.-+++*=:=*#*+++***####%%%%@+.
+              -%*%%%%%%####*****++***+=:.:-===+-.:=++*+++*****###%%%+
+              :%*#%%###******++++**#*+=========++==+**+++++****##%%#=
+               :**####*****+++++**###*+=--::-:::--=++**++=+++***###*-
+                -******++++++=+******=-:-:..-..::::--====+==+++****+.
+                .+*+++++++++==++=::-=====+++++++====-:.:.-++++*****=.
+                 -*++====+++++-.  :-====---==========-..  =++**+++=:
+               . .=+++====++*=:     .::--------=---:.   ..-+*++=+==.
+           ...... :==++====++=:...:-=+*************++=-:..=+*=====:
+          ........ :===--===+=---+**###***********###**+-:=++====-.
+        ........... :-=---=+++=-+******++++===++++*****+=--==----. .
+        .............::-:::-==--=+****+++=--::--=+++**+=-::---::. ... .
+        ............ =*:::..:-:-==++***++==----==+++++=---:.:::. ........
+       ............. =%=......::--=+*********+++++***+=---:....   ......
+      ............ .:-%*+:. ....::-=+++***********++===-::..=-  ..  ...
+     .............:- :#*+=-:    .::--====+++====+==----:..:+#-::.  ......
+      ..........:::: :#**+=-:.    ..::::-----::----:... .-+*#..-:..
+          ...::-:.:. .#**++==-::.      ..:::.......   .-+++*#. .::::....
+       ..::::::.....  #***++==---::.               .:-=++++*#. .....::.::...
+   ..::::.........    +****++===---:::..      ..:--====+++***   .......   .....
+:::::.     . ...      -*****+++====---:::...:::--====++++++*=   .....         ..:..
+::.                   .+*****++++=====---::::--====+++++++++:    .....           .:::...
+                       =**+++++++++====------====++++++++++-                       ..:::
+                       .=+*+++++++========--======+++++++==.                          ..
+                        .=**++++++++=============+++++++==:
+                          -+*++++++++==============++====-
+                            -++++++++===================:
+                              :==+++++===============-:
+                                 :-===++===========-:</pre>
+        </div>
+        <figcaption class="portrait-cap">
+          <span class="serif-i">that's me, in monospace</span>
+          <button class="ascii-replay" id="asciiReplay" type="button">re-render ↻</button>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="no">01</span>
+      <h2>Selected work</h2>
+      <span class="note">Four projects. All real, all linked.</span>
+    </div>
+
+    <article class="featured">
+      <div class="reveal">
+        <p class="kicker"><b>Currently building</b> · Flagship</p>
+        <h3>AroyGo <span class="serif-i">— QR ordering without the commission</span></h3>
+        <p>Small restaurants lose a cut of every order to delivery platforms, even for customers sitting
+          at their own tables. AroyGo fixes that part: a customer scans the table QR, orders from their
+          phone, and pays the owner directly over UPI. <strong>No customer app to install, no order
+          commission.</strong></p>
+        <p>Under the hood it's three role-based apps — owner, customer, admin — plus Android wrappers:
+          menus, live order tracking, loyalty stamps, analytics. Row-level security in Postgres keeps
+          customer phone numbers hidden from owners, because "the owner can see everything" is how
+          small platforms lose trust.</p>
+        <p>Honest status: the site is live, the product is pre-launch, and there are no restaurant
+          customers yet. I'd rather say that plainly here than invent a "trusted by" line.</p>
+        <div class="proj-links">
+          <a class="text-link" href="https://www.aroygo.co.in" target="_blank" rel="noopener">aroygo.co.in ↗</a>
+          <a class="text-link" href="https://github.com/gajit9147-dev" target="_blank" rel="noopener">Code on GitHub ↗</a>
+        </div>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <dl class="meta-table">
+          <div><dt>Status</dt><dd><strong>Live site, pre-launch</strong></dd></div>
+          <div><dt>Role</dt><dd>Solo — design, build, deploy</dd></div>
+          <div><dt>Stack</dt><dd>Next.js · React · TypeScript · Supabase · PostgreSQL · PWA</dd></div>
+          <div><dt>For</dt><dd>Restaurants &amp; print shops</dd></div>
+        </dl>
+        <div class="flow">
+          <p class="flow-title">How an order moves</p>
+          <ol>
+            <li><b>01</b><span><strong>Scan</strong> the table QR — menu opens in the browser</span></li>
+            <li><b>02</b><span><strong>Order</strong> and pay the owner directly via UPI</span></li>
+            <li><b>03</b><span><strong>Kitchen</strong> sees it live; customer tracks status</span></li>
+            <li><b>04</b><span><strong>Owner</strong> keeps 100% — no commission cut</span></li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <div class="index">
+      <a class="row reveal" href="https://github.com/gajit9147-dev/scam-shield-paypal" target="_blank" rel="noopener">
+        <span class="idx">02</span>
+        <div>
+          <h3>ScamShield <span class="ctx">PayPal AI Hackathon</span></h3>
+          <p>Checks a payment request with AI <strong>before</strong> you're allowed to pay it. A Naive Bayes
+            model trained on the UCI SMS Spam Collection, weights exported to JSON so Node runs inference
+            without Python; signed single-use tokens block mismatched orders. Measured on 516 held-out
+            messages: <strong>98.4% precision, 89.9% recall</strong>, behind 112 passing server tests.
+            The honest limit — it measures general SMS spam, not UPI fraud specifically.</p>
+          <p class="stack">Next.js · TypeScript · scikit-learn · Gemini API</p>
+        </div>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+
+      <a class="row reveal" href="https://innervoice4u.in" target="_blank" rel="noopener">
+        <span class="idx">03</span>
+        <div>
+          <h3>InnerVoice <span class="ctx">Live product</span></h3>
+          <p>A full-stack notes and journaling platform that's live and maintained — the project that
+            taught me production is a different sport. Rich-text editing, JWT + Google OAuth, bcrypt,
+            Swagger-documented APIs, containerized with Docker Compose behind an Nginx reverse proxy.</p>
+          <p class="stack">React · Node.js · Express · MySQL · Docker · Nginx</p>
+        </div>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+
+      <a class="row reveal" href="https://github.com/gajit9147-dev" target="_blank" rel="noopener">
+        <span class="idx">04</span>
+        <div>
+          <h3>Project DNA <span class="ctx">AI tool</span></h3>
+          <p>A generative-AI evaluation arena that scores project ideas across feasibility, innovation,
+            skill match and market value — structured rubrics and comparison analytics instead of gut
+            feeling. Built after watching too many hackathon teams pick ideas they couldn't finish.</p>
+          <p class="stack">React · Vite · Gemini API · REST APIs</p>
+        </div>
+        <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+
+    <p class="more-line reveal">There's more where that came from — <strong>41 repositories</strong> of
+      experiments, hackathon builds and half-finished ideas on
+      <a href="https://github.com/gajit9147-dev" target="_blank" rel="noopener">my GitHub</a>.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="no">02</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="prose reveal">
+        <p class="big">I got into building because I kept seeing small shops pay for software
+          <span class="serif-i">that wasn't built for them.</span></p>
+        <p>Most of what I make starts there: a real person with a real workflow, then the smallest
+          system that genuinely helps. AroyGo is the current version of that idea. ScamShield came from
+          the opposite direction — watching how easily a fake payment request can rush someone — so I
+          built the pause button.</p>
+        <p>I'm in my 4th semester of B.Tech CSE (AI &amp; ML) in Vadodara, and I split my time between
+          coursework, hackathons, and shipping. Full-stack is my default; AI goes in where it earns its
+          place, with numbers attached. If I claim a metric, there's a test or a held-out set behind it.</p>
+        <p>Outside the editor: Google Developer Group events, DevFests, and an unreasonable number of
+          hackathon applications.</p>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <dl class="meta-table">
+          <div><dt>Currently</dt><dd><strong>Building AroyGo</strong></dd></div>
+          <div><dt>Studying</dt><dd>B.Tech CSE (AI &amp; ML), 4th semester</dd></div>
+          <div><dt>Based in</dt><dd>Vadodara, India</dd></div>
+          <div><dt>Focus</dt><dd>Full-stack products · applied GenAI</dd></div>
+          <div><dt>GitHub</dt><dd>41 repositories, building in public</dd></div>
+          <div><dt>Looking for</dt><dd>Internships · hackathon teams · first AroyGo restaurants</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="now">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="no">03</span>
+      <h2>Now</h2>
+      <span class="note">Updated December 2026.</span>
+    </div>
+    <div class="now-grid">
+      <div class="prose reveal">
+        <p class="big">Right now, most of my energy goes into <span class="serif-i">one product</span>
+          and the people who might use it first.</p>
+        <p>AroyGo's site is live, but the product is still pre-launch — so the next milestone isn't
+          another feature. It's the <strong>first restaurant running real orders through it</strong>,
+          then the second. Everything I build at the moment gets judged against that.</p>
+        <p>Alongside it: 4th-semester coursework, hackathon applications, and getting better at the
+          unglamorous part of AI work — evaluating models properly instead of trusting a good demo.</p>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <dl class="meta-table">
+          <div><dt>Building</dt><dd><strong>AroyGo</strong> — QR ordering, heading for first pilots</dd></div>
+          <div><dt>Learning</dt><dd>GenAI evaluation — held-out sets, precision &amp; recall over vibes</dd></div>
+          <div><dt>Studying</dt><dd>B.Tech CSE (AI &amp; ML), 4th semester</dd></div>
+          <div><dt>Open to</dt><dd>Internships · hackathon teams · first AroyGo restaurants</dd></div>
+          <div><dt>Elsewhere</dt><dd><a class="text-link" href="https://github.com/gajit9147-dev" target="_blank" rel="noopener">GitHub — 41 repos ↗</a></dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="principles reveal">
+      <div><p class="p-no">i.</p><p>Measure first, claim second.
+        <span>If a number is on this page, there's a test or a held-out set behind it.</span></p></div>
+      <div><p class="p-no">ii.</p><p>Say what's not done yet.
+        <span>Pre-launch means pre-launch. Honest status beats an inflated launch post.</span></p></div>
+      <div><p class="p-no">iii.</p><p>Build for the person at the counter.
+        <span>Software for small shops has to survive a busy lunch hour, not just a demo.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="recognition">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="no">04</span>
+      <h2>Recognition &amp; training</h2>
+      <span class="note">Earned in public, mostly in December.</span>
+    </div>
+    <div class="rec">
+      <div class="rec-row reveal">
+        <span class="when">DEC 2026</span>
+        <h3>Google Skills Arcade — Trooper Tier</h3>
+        <p>Upgraded to Trooper for early Arcade Build-a-thon completion; 50+ official points.</p>
+      </div>
+      <div class="rec-row reveal">
+        <span class="when">DEC 2026</span>
+        <h3>Gemini 4 Sprints, Pune</h3>
+        <p>Shortlisted for Google DeepMind's sprint in Pune; built a Hindi-first AI counter-assistant concept for small restaurants.</p>
+      </div>
+      <div class="rec-row reveal">
+        <span class="when">2026</span>
+        <h3>PayPal AI Hackathon</h3>
+        <p>Built ScamShield — pre-payment scam checks with measured 98.4% precision and 112 passing server tests.</p>
+      </div>
+      <div class="rec-row reveal">
+        <span class="when">SEP 2026</span>
+        <h3>PromptWars Hackathon</h3>
+        <p>Designed and deployed a working GenAI prototype in 24 hours using prompt engineering and Google Antigravity.</p>
+      </div>
+      <div class="rec-row reveal">
+        <span class="when">JUL–AUG 2026</span>
+        <h3>Red Hat RH124 &amp; RH134</h3>
+        <p>80 hours of Linux system administration — shell scripting, user/group security, LVM, service diagnostics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="no">05</span>
+      <h2>Tools I reach for</h2>
+      <span class="note">Full-stack by default, AI where it earns its place.</span>
+    </div>
+    <div class="skills-marquee reveal" aria-label="All skills: Python, Java, JavaScript, TypeScript, C/C++, HTML/CSS, Tailwind, Generative AI, Prompt Engineering, Gemini API, OpenAI API, React, Vite, Next.js, Node.js, Express, REST APIs, JWT, PostgreSQL, MySQL, Docker, Git/GitHub, Linux, Nginx, Postman, Vercel, Figma, VS Code, AWS fundamentals">
+      <div class="marquee-track">
+        <div class="marquee-group"><span>Python</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>C/C++</span><span>HTML/CSS</span><span>Tailwind</span><span>Generative AI</span><span>Prompt Engineering</span><span>Gemini API</span><span>OpenAI API</span><span>React</span><span>Vite</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>REST APIs</span><span>JWT</span><span>PostgreSQL</span><span>MySQL</span><span>Docker</span><span>Git/GitHub</span><span>Linux</span><span>Nginx</span><span>Postman</span><span>Vercel</span><span>Figma</span><span>VS Code</span><span>AWS fundamentals</span></div>
+        <div class="marquee-group" aria-hidden="true"><span>Python</span><span>Java</span><span>JavaScript</span><span>TypeScript</span><span>C/C++</span><span>HTML/CSS</span><span>Tailwind</span><span>Generative AI</span><span>Prompt Engineering</span><span>Gemini API</span><span>OpenAI API</span><span>React</span><span>Vite</span><span>Next.js</span><span>Node.js</span><span>Express</span><span>REST APIs</span><span>JWT</span><span>PostgreSQL</span><span>MySQL</span><span>Docker</span><span>Git/GitHub</span><span>Linux</span><span>Nginx</span><span>Postman</span><span>Vercel</span><span>Figma</span><span>VS Code</span><span>AWS fundamentals</span></div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="reveal">
+        <h3>AI &amp; ML</h3>
+        <ul>
+          <li><strong>Google Gemini API</strong> — most of my GenAI work</li>
+          <li>OpenAI API · LLM integration</li>
+          <li>Prompt engineering</li>
+          <li>scikit-learn · Naive Bayes</li>
+          <li>Python for training &amp; evaluation</li>
+        </ul>
+      </div>
+      <div class="reveal" style="--d:.08s">
+        <h3>Full-Stack</h3>
+        <ul>
+          <li><strong>React · Next.js</strong> · Vite · Tailwind</li>
+          <li><strong>Node.js · Express</strong> · REST APIs</li>
+          <li>TypeScript · JavaScript · Java</li>
+          <li>JWT auth · rate limiting · middleware</li>
+          <li>PWAs &amp; Android wrappers</li>
+        </ul>
+      </div>
+      <div class="reveal" style="--d:.16s">
+        <h3>Data &amp; DevOps</h3>
+        <ul>
+          <li><strong>PostgreSQL · Supabase</strong> · MySQL</li>
+          <li>Docker · Docker Compose · Nginx</li>
+          <li>Linux (Ubuntu / Red Hat) · Bash</li>
+          <li>Git &amp; GitHub · Vercel</li>
+          <li>AWS basics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="no">06</span>
+      <h2>Contact</h2>
+    </div>
+    <p class="big-line reveal">Have something <span class="serif-i">worth building?</span></p>
+    <p class="reveal">An internship, a hackathon team that needs a full-stack + AI person, or a restaurant
+      that wants QR ordering without the commission — email is best, it's where I actually reply.</p>
+    <div class="email-row reveal">
+      <a class="email-link" href="mailto:ajeetgupta80045@gmail.com">ajeetgupta80045@gmail.com</a>
+      <button class="copy-btn" id="copyEmail" type="button">Copy email</button>
+    </div>
+    <div class="social-row reveal">
+      <a class="text-link" href="https://github.com/gajit9147-dev" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="text-link" href="https://www.linkedin.com/in/ajeetgupta-dev/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="text-link" href="https://www.instagram.com/_ajeetgupta_07/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a class="text-link" href="https://www.aroygo.co.in" target="_blank" rel="noopener">AroyGo ↗</a>
+    </div>
+  </div>
+</section>
+
+<button class="chat-fab" id="chatFab" type="button" aria-expanded="false" aria-controls="chatPanel">
+  <span class="dot" aria-hidden="true"></span>Ask Ajeet.ai
+</button>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Ajeet.ai chat assistant" hidden>
+  <div class="chat-head">
+    <div>
+      <h2>Ajeet<span class="serif-i">.ai</span></h2>
+      <p>Projects, skills, availability — English ya Hinglish, dono chalega.</p>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite">
+    <div class="msg bot" id="chatGreeting">Hi, I'm Ajeet.ai — a small assistant that knows my portfolio. Ask me about AroyGo, ScamShield, my skills, or whether I'm open to internships.</div>
+  </div>
+  <div class="chat-chips" id="chatChips">
+    <button class="chip" type="button">What is AroyGo?</button>
+    <button class="chip" type="button">Tell me about ScamShield</button>
+    <button class="chip" type="button">What are your skills?</button>
+    <button class="chip" type="button">Are you open to internships?</button>
+    <button class="chip" type="button">How can I contact you?</button>
+  </div>
+  <p class="chat-voice" id="chatVoice" role="status" aria-live="polite" hidden></p>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Ask in English or Hinglish…" autocomplete="off" aria-label="Ask Ajeet.ai a question">
+    <button class="chat-mic" id="chatMic" type="button" aria-label="Ask by voice (TinyASR, on-device)">🎙</button>
+    <button class="chat-send" type="submit">Send</button>
+  </form>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Ajeet Gupta · Vadodara, India<br><span class="mono">Set in Archivo, Newsreader &amp; IBM Plex Mono · portrait in ASCII</span></span>
+    <span class="mono">BUILD. LEARN. SHIP.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* nav hairline appears once you scroll */
+  var nav = document.getElementById("nav");
+  function onScroll(){
+    if (document.body.classList.contains("chat-open")) return;
+    nav.classList.toggle("scrolled", window.scrollY > 12);
+  }
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  /* theme toggle: system by default, choice remembered */
+  var rootEl = document.documentElement;
+  var themeToggle = document.getElementById("themeToggle");
+  var themeLabel = document.getElementById("themeLabel");
+  var themeMeta = document.getElementById("themeColor");
+  function applyTheme(t, save) {
+    rootEl.setAttribute("data-theme", t);
+    rootEl.style.colorScheme = t;
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", t === "dark" ? "true" : "false");
+      themeToggle.setAttribute("aria-label", t === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+    if (themeLabel) themeLabel.textContent = t === "dark" ? "Light" : "Dark";
+    if (themeMeta) themeMeta.setAttribute("content", t === "dark" ? "#0f1013" : "#fbfbfa");
+    if (save) { try { localStorage.setItem("ajeet-theme", t); } catch (e) {} }
+  }
+  applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+  if (themeToggle) themeToggle.addEventListener("click", function () {
+    applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+  });
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+  if (systemDark.addEventListener) systemDark.addEventListener("change", function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem("ajeet-theme"); } catch (err) {}
+    if (saved !== "light" && saved !== "dark") applyTheme(e.matches ? "dark" : "light", false);
+  });
+
+  /* ASCII portrait: characters resolve on load, then the eyes blink —
+     a double-blink when a visitor first arrives, a gentle one every few
+     seconds after that, only while the portrait is actually on screen. */
+  var asciiPre = document.getElementById("asciiPortrait");
+  if (asciiPre) {
+    var finalArt = asciiPre.textContent;
+    var artLines = finalArt.split("\n");
+    var cols = 88, rows = artLines.length;
+    var glyphs = ".:-=+*#%@";
+    var rafId = null;
+    var decoding = false;
+    var portraitVisible = true;
+    var blinkTimer = null;
+    var blinkSteps = [];
+
+    /* The eyes are the two dark patches on rows 29–30 (cols 27 and 49).
+       Half-closed fills the top row with skin tones; fully closed adds a
+       thin lash line underneath — the dark eye simply disappears. */
+    function artWithEyes(state) {
+      if (state === 0) return finalArt;
+      var lines = artLines.slice();
+      [27, 49].forEach(function (start) {
+        lines[29] = lines[29].slice(0, start) + "-=++***++=-" + lines[29].slice(start + 11);
+        if (state === 2) {
+          lines[30] = lines[30].slice(0, start) + ".:-------:." + lines[30].slice(start + 11);
+        }
+      });
+      return lines.join("\n");
+    }
+    function clearBlinkTimers() {
+      if (blinkTimer) { clearTimeout(blinkTimer); blinkTimer = null; }
+      blinkSteps.forEach(clearTimeout);
+      blinkSteps = [];
+    }
+    function blink(done) {
+      if (reduced || decoding || document.hidden || !portraitVisible) {
+        if (done) done();
+        return;
+      }
+      var seq = [[1, 0], [2, 80], [1, 230], [0, 310]];
+      seq.forEach(function (step) {
+        blinkSteps.push(setTimeout(function () {
+          if (!decoding) asciiPre.textContent = artWithEyes(step[0]);
+          if (step[0] === 0 && done) done();
+        }, step[1]));
+      });
+    }
+    function scheduleBlink(mode) {
+      if (reduced) return;
+      clearBlinkTimers();
+      var delay = mode === "arrival" ? 700
+        : mode === "soon" ? 550
+        : 4200 + Math.random() * 3800;
+      blinkTimer = setTimeout(function () {
+        if (document.hidden || decoding || !portraitVisible) {
+          scheduleBlink("loop");
+          return;
+        }
+        blink(function () {
+          if (mode === "arrival") {
+            /* first sight: a friendly double-blink, then settle down */
+            blinkTimer = setTimeout(function () {
+              blink(function () { scheduleBlink("loop"); });
+            }, 300);
+          } else {
+            scheduleBlink("loop");
+          }
+        });
+      }, delay);
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        portraitVisible = entries[0].isIntersecting;
+      }, { threshold: 0.3 }).observe(asciiPre);
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && !decoding) scheduleBlink("loop");
+    });
+
+    var decode = function (firstArrival) {
+      clearBlinkTimers();
+      if (reduced) { asciiPre.textContent = finalArt; return; }
+      if (rafId) cancelAnimationFrame(rafId);
+      decoding = true;
+      var start = null, lastPaint = 0, duration = 1150;
+      var frame = function (now) {
+        if (!start) start = now;
+        var p = Math.min(1, (now - start) / duration);
+        if (now - lastPaint > 45 || p === 1) {
+          lastPaint = now;
+          var out = [];
+          for (var y = 0; y < rows; y++) {
+            var line = artLines[y], buf = "";
+            for (var x = 0; x < line.length; x++) {
+              var ch = line.charAt(x);
+              if (ch === " ") { buf += " "; continue; }
+              var settleAt = (x / cols) * 0.5 + (y / rows) * 0.38;
+              buf += p >= settleAt + 0.12 ? ch : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+            }
+            out.push(buf);
+          }
+          asciiPre.textContent = p === 1 ? finalArt : out.join("\n");
+        }
+        if (p < 1) {
+          rafId = requestAnimationFrame(frame);
+        } else {
+          decoding = false;
+          scheduleBlink(firstArrival ? "arrival" : "soon");
+        }
+      };
+      rafId = requestAnimationFrame(frame);
+    };
+    setTimeout(function () { decode(true); }, 180);
+    var replay = document.getElementById("asciiReplay");
+    if (replay) replay.addEventListener("click", function () { decode(false); });
+  }
+
+  /* Vadodara local time, ticking */
+  var clock = document.getElementById("localTime");
+  if (clock) {
+    var fmt = new Intl.DateTimeFormat("en-IN", {
+      timeZone:"Asia/Kolkata", hour:"numeric", minute:"2-digit", second:"2-digit", hour12:true
+    });
+    var tick = function(){ clock.textContent = fmt.format(new Date()).toUpperCase() + " IST"; };
+    tick(); setInterval(tick, 1000);
+  }
+
+  /* gentle one-time reveals */
+  var els = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:.08, rootMargin:"0px 0px -6% 0px"});
+    els.forEach(function(el){ io.observe(el); });
+  }
+
+  /* copy email */
+  var copyBtn = document.getElementById("copyEmail");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var done = function(){
+      copyBtn.textContent = "Copied";
+      setTimeout(function(){ copyBtn.textContent = "Copy email"; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("ajeetgupta80045@gmail.com").then(done, done);
+    } else done();
+  });
+
+  /* Ajeet.ai — knowledge-based chat, grounded only in facts on this page */
+  var chatFab = document.getElementById("chatFab");
+  var chatPanel = document.getElementById("chatPanel");
+  var chatLog = document.getElementById("chatLog");
+  var chatForm = document.getElementById("chatForm");
+  var chatInput = document.getElementById("chatInput");
+  if (chatFab && chatPanel && chatLog && chatForm && chatInput) {
+    /* Ajeet.ai talks like a person, not a lookup table: every topic has
+       several ways of being said, openers and follow-ups rotate, replies
+       stream in word by word, and the language follows the visitor —
+       Hinglish question, Hinglish answer; English question, English answer.
+       The facts underneath never change and never get invented. */
+    var KB = [
+      { id:"aroygo", name:"AroyGo", link:"https://www.aroygo.co.in",
+        k:["aroygo","aroy","qr ordering","restaurant","print shop","commission","menu ordering","qr code","qr"],
+        en:[
+          "AroyGo is what I'm building right now — QR ordering for small restaurants. A customer scans the table QR, orders from their phone and pays the owner directly over UPI. No app to install, no commission on the order. The site's live, but honestly, it's still pre-launch — no restaurant customers yet.",
+          "Think of it this way: small restaurants lose a cut of every order to platforms, even for people sitting at their own tables. AroyGo removes that middle layer — scan, order, pay the owner directly. It's live at https://www.aroygo.co.in, though the product itself is pre-launch and I'm chasing the first pilot.",
+          "It's my flagship project: a QR ordering system for restaurants and print shops. Menus, live order tracking, loyalty stamps, analytics — three role-based apps for owner, customer and admin. Status-wise, pre-launch. I'd rather tell you that straight than dress it up."],
+        hi:[
+          "AroyGo abhi mera main project hai — chhote restaurants ke liye QR ordering. Customer table ka QR scan karta hai, phone se order karta hai aur UPI se seedha owner ko pay karta hai. Na app install karna, na order par commission. Site live hai, lekin sach ye hai ki product abhi pre-launch hai, pehla restaurant pilot abhi baaki hai.",
+          "Simple si baat hai — chhote restaurants har order par platforms ko commission dete hain, un customers par bhi jo unki apni table par baithe hain. AroyGo wahi beech wali layer hata deta hai: scan karo, order karo, seedha owner ko pay karo. https://www.aroygo.co.in par live hai, bas abhi pre-launch stage me hai.",
+          "Ye mera flagship kaam hai — restaurants aur print shops ke liye QR ordering system. Menu, live order tracking, loyalty stamps, analytics, sab hai; owner, customer aur admin ke liye alag-alag apps bhi. Haan, ek baat clear kar dun — abhi pre-launch hai, customers abhi nahi aaye hain."],
+        moreEn:[
+          "A detail I care about: row-level security in Postgres keeps customer phone numbers hidden from owners. 'The owner can see everything' is exactly how small platforms lose trust, so I designed against it from day one. Stack-wise it's Next.js, React, TypeScript and Supabase, with Android wrappers around the web apps.",
+          "The honest next milestone isn't another feature — it's the first restaurant running real orders through it, then the second. Everything I build right now gets judged against that. Print shops are the second audience, since their ordering flow looks surprisingly similar."],
+        moreHi:[
+          "Ek detail jo mere liye important hai — Postgres me row-level security hai, taaki customer ke phone numbers owner ko dikhen hi nahi. 'Owner sab kuchh dekh sakta hai' wali soch se hi chhote platforms ka trust khatm hota hai. Stack hai Next.js, React, TypeScript aur Supabase, upar se Android wrappers bhi hain.",
+          "Sach bolun to next milestone koi naya feature nahi hai — pehla restaurant jo real orders ispar chalaye, phir dusra. Abhi jo bhi banata hun, usi kasauti par tolta hun. Print shops dusri audience hain, kyunki unka ordering flow kaafi milta-julta hai."],
+        followEn:["Want the tech side of it, or shall I tell you about ScamShield next?","Curious about my other projects too?","Are you asking as a restaurant owner, or just exploring?"],
+        followHi:["Tech wala hissa samjhaun, ya ScamShield ke baare me bataun?","Baaki projects bhi sunoge?","Aur detail chahiye ispar, ya kuchh aur puchhna hai?"] },
+      { id:"scamshield", name:"ScamShield", link:"https://github.com/gajit9147-dev/scam-shield-paypal",
+        k:["scamshield","scam","fraud","paypal","precision","recall","spam","naive bayes"],
+        en:[
+          "ScamShield came out of the PayPal AI Hackathon. The idea: check a payment request with AI before you're allowed to pay it, so a scam gets stopped at the pause, not after the money's gone. It measured 98.4% precision and 89.9% recall on 516 held-out messages, behind 112 passing server tests.",
+          "This one's about that split second before you pay. ScamShield runs a Naive Bayes model over the request first — trained on the UCI SMS Spam Collection, weights exported to JSON so Node does inference without Python. Signed single-use tokens block mismatched orders too.",
+          "My hackathon build for PayPal: an AI check that sits between a payment request and the pay button. The numbers I'm proud of are measured, not vibes — 98.4% precision, 89.9% recall, 516 held-out messages, 112 server tests passing. Code's at https://github.com/gajit9147-dev/scam-shield-paypal"],
+        hi:[
+          "ScamShield PayPal AI Hackathon me banaya tha. Idea simple hai — payment request ko pay karne se pehle AI se check karo, taaki scam paise jaane ke baad nahi, pehle hi ruk jaye. 516 held-out messages par 98.4% precision aur 89.9% recall measure kiya tha, aur 112 server tests pass hote hain.",
+          "Ye us ek second ke baare me hai jab tum pay dabane wale hote ho. ScamShield pehle request par Naive Bayes model chalata hai — UCI SMS Spam Collection par trained, weights JSON me export karke Node bina Python ke inference karta hai. Signed single-use tokens mismatched orders bhi rok dete hain.",
+          "PayPal hackathon wala mera build hai — payment request aur pay button ke beech me ek AI check. Numbers hava me nahi hain, measure kiye hue hain: 98.4% precision, 89.9% recall, 516 held-out messages, 112 tests pass. Code yahan hai: https://github.com/gajit9147-dev/scam-shield-paypal"],
+        moreEn:[
+          "The honest limit, since I always mention it: the model measures general SMS spam, not UPI fraud specifically. A production version would need fraud-specific training data — that's the gap between a hackathon result and a real product, and I'd rather name it than hide it."],
+        moreHi:[
+          "Ek honest limit bhi hai jo main hamesha batata hun — model general SMS spam measure karta hai, specifically UPI fraud nahi. Real product ke liye fraud-specific training data chahiye hoga. Hackathon result aur asli product ke beech ka wahi gap hai, aur use chhupane se achha hai bol dun."],
+        followEn:["Want to hear about AroyGo, the thing I'm building now?","Shall I walk you through my other projects?","Interested in the AI side of my work generally?"],
+        followHi:["Ab jo bana raha hun, AroyGo, uske baare me bataun?","Baaki projects bhi sunoge?","AI wale kaam me aur interest hai?"] },
+      { id:"innervoice", name:"InnerVoice", link:"https://innervoice4u.in",
+        k:["innervoice","inner voice","notes","journal","journaling"],
+        en:[
+          "InnerVoice is my live notes and journaling platform — rich-text editing, JWT plus Google OAuth, bcrypt, Swagger-documented APIs, all containerized with Docker Compose behind Nginx. It's the project that taught me production is a different sport. Live at https://innervoice4u.in",
+          "That's the one that's actually out in the world and maintained: a full-stack notes app with proper auth, documented APIs and a Docker + Nginx deployment. Less glamorous than the AI work, but it's where I learned what 'live' really demands."],
+        hi:[
+          "InnerVoice meri live notes aur journaling platform hai — rich-text editing, JWT + Google OAuth, bcrypt, Swagger-documented APIs, aur Docker Compose ke saath Nginx ke peeche deployed. Isi project ne sikhaya ki production ek alag hi khel hai. Live hai https://innervoice4u.in par.",
+          "Ye wala sach me duniya me live hai aur maintained bhi — full-stack notes app, proper auth, documented APIs, Docker + Nginx deployment. AI wale kaam jitna glamorous nahi, lekin 'live' ka matlab yahi se samjha."],
+        moreEn:["If AroyGo is about building for small shops, InnerVoice was about building for myself and learning the unglamorous parts: auth done properly, APIs documented, deployments that survive a restart."],
+        moreHi:["AroyGo chhoti dukaanon ke liye hai, InnerVoice khud ke liye banaya tha — aur usi me wo sab seekha jo glamorous nahi hota: sahi auth, documented APIs, aur deployment jo restart ke baad bhi zinda rahe."],
+        followEn:["Want the flagship next — AroyGo?","Or the AI side, ScamShield?"],
+        followHi:["Ab flagship sunoge, AroyGo?","Ya AI wala, ScamShield?"] },
+      { id:"dna", name:"Project DNA",
+        k:["project dna","dna","idea evaluation","evaluate idea"],
+        en:[
+          "Project DNA is a generative-AI arena that scores project ideas — feasibility, innovation, skill match, market value — with structured rubrics instead of gut feeling. I built it after watching too many hackathon teams pick ideas they couldn't finish.",
+          "Ever seen a hackathon team fall in love with an idea they can't ship in 24 hours? Project DNA is my answer: a GenAI tool that evaluates ideas across feasibility, innovation, skill match and market value, with comparison analytics on top."],
+        hi:[
+          "Project DNA ek generative-AI tool hai jo project ideas ko score karta hai — feasibility, innovation, skill match, market value — gut feeling ki jagah structured rubrics se. Banaya isliye tha kyunki bahut si hackathon teams aisi idea chun leti hain jo wo finish hi nahi kar paati.",
+          "Hackathon me dekha hoga — team ek idea se pyaar kar baithti hai jo 24 ghante me ship hi nahi ho sakti. Project DNA usi ka jawab hai: GenAI se ideas evaluate karo, feasibility se market value tak, comparison analytics ke saath."],
+        moreEn:["It's React + Vite on the front, Gemini API doing the evaluation, REST APIs underneath. Small tool, but it changed how I pick my own hackathon ideas."],
+        moreHi:["Front-end React + Vite hai, evaluation Gemini API karta hai, neeche REST APIs hain. Chhota tool hai, lekin meri khud ki hackathon ideas chunne ka tareeka badal gaya isse."],
+        followEn:["Want to see the bigger builds — AroyGo or ScamShield?"],
+        followHi:["Bade wale builds sunoge — AroyGo ya ScamShield?"] },
+      { id:"projects", name:"my projects", link:"https://github.com/gajit9147-dev",
+        k:["project","projects","built","build","work","portfolio","shipped","banaya","kaam","apps","products"],
+        en:[
+          "The short tour: AroyGo, the QR-ordering product I'm building now; ScamShield, AI scam checks measured at 98.4% precision; InnerVoice, a notes platform that's live in production; and Project DNA, an AI idea evaluator. Beyond those, 41 repositories on GitHub — experiments, hackathon builds, half-finished ideas included.",
+          "Four I'd point you at: AroyGo (flagship, pre-launch), ScamShield (PayPal hackathon, measured numbers), InnerVoice (live and maintained), Project DNA (GenAI idea scoring). The full, messier picture is 41 repos at https://github.com/gajit9147-dev",
+          "Most of my work starts with a real person and a real workflow. Right now that's AroyGo for small restaurants; before it, ScamShield for payment safety and InnerVoice for notes. Ask me about any of them by name and I'll go deeper."],
+        hi:[
+          "Short tour ye hai: AroyGo, jo abhi bana raha hun QR ordering ke liye; ScamShield, AI scam checks 98.4% precision ke saath; InnerVoice, notes platform jo production me live hai; aur Project DNA, AI idea evaluator. Inke alawa GitHub par 41 repositories hain — experiments aur aadhe-adhoore ideas samet.",
+          "Chaar naam yaad rakh lo: AroyGo (flagship, pre-launch), ScamShield (PayPal hackathon, measured numbers), InnerVoice (live aur maintained), Project DNA (GenAI idea scoring). Poori, thodi messy picture 41 repos me hai: https://github.com/gajit9147-dev",
+          "Mera zyadatar kaam ek real insaan aur uske real workflow se shuru hota hai. Abhi wo AroyGo hai chhote restaurants ke liye; usse pehle ScamShield payment safety ke liye aur InnerVoice notes ke liye. Kisi ka naam lekar puchho, detail me bataunga."],
+        moreEn:["If you only look at one, make it AroyGo — it's where my energy is. If you want proof I can measure AI properly, ScamShield. If you want proof I can keep something live, InnerVoice."],
+        moreHi:["Sirf ek dekhna hai to AroyGo dekho — meri energy wahi hai. AI ko sahi se measure karne ka proof chahiye to ScamShield. Kuchh live rakhne ka proof chahiye to InnerVoice."],
+        followEn:["Which one should I open up first?","Want the flagship story, or the hackathon one?"],
+        followHi:["Pehle kaun sa kholun tumhare liye?","Flagship wali kahani sunoge ya hackathon wali?"] },
+      { id:"skills", name:"my skills",
+        k:["skill","skills","stack","tech","technology","language","framework","react","next","node","typescript","python","docker","database","postgres","mysql","supabase","gemini","tools","expertise"],
+        en:[
+          "Full-stack by default, AI where it earns its place. React, Next.js and TypeScript on the front; Node and Express behind; PostgreSQL, Supabase, MySQL for data. On the AI side it's mostly the Gemini API, plus scikit-learn and Python when a model needs training and honest evaluation.",
+          "My home turf is the full stack — React/Next.js, Node, TypeScript, Postgres — with generative AI layered in where it genuinely helps. Gemini API is my most-used AI tool; Docker, Nginx and Linux handle the 'keep it alive' part.",
+          "If I had to compress it: build the product with React, Next.js, Node and Postgres; add AI with Gemini or a small trained model; ship it with Docker and Nginx; measure whatever I claim. That's basically my whole toolkit."],
+        hi:[
+          "Full-stack mera default hai, AI wahan jahan wo apni jagah kama le. Front par React, Next.js, TypeScript; peeche Node aur Express; data ke liye PostgreSQL, Supabase, MySQL. AI side par zyadatar Gemini API, aur jab model train karna ho to scikit-learn aur Python, honest evaluation ke saath.",
+          "Mera home turf full stack hai — React/Next.js, Node, TypeScript, Postgres — aur generative AI wahan jahan wo sach me kaam aaye. Gemini API sabse zyada use hota hai; Docker, Nginx aur Linux 'zinda rakho' wala hissa sambhalte hain.",
+          "Compress karun to: product React, Next.js, Node aur Postgres se banao; AI Gemini ya chhote trained model se jodo; Docker aur Nginx se ship karo; aur jo claim karo, measure karo. Bas yahi mera toolkit hai."],
+        moreEn:["A few specifics people ask about: JWT auth and rate limiting are second nature now, PWAs and Android wrappers came from AroyGo, and Red Hat RH124/RH134 gave me the Linux administration grounding — shell scripting, LVM, service diagnostics."],
+        moreHi:["Kuchh specifics jo log puchhte hain: JWT auth aur rate limiting ab aadat ban gayi hai, PWAs aur Android wrappers AroyGo se aaye, aur Red Hat RH124/RH134 se Linux administration ki neev mili — shell scripting, LVM, service diagnostics."],
+        followEn:["Want to see where these get used — my projects?","Or are you sizing me up for a team?"],
+        followHi:["Ye sab kahan use hota hai, projects me dikhaun?","Ya kisi team ke liye parakh rahe ho?"] },
+      { id:"achievements", name:"my achievements",
+        k:["achievement","achievements","recognition","award","awards","hackathon","experience","training","trooper","arcade","google skills","gemini 4","sprint","pune","deepmind","red hat","linux","rh124","rh134","promptwars","prompt wars"],
+        en:[
+          "December 2026 was… a lot. Trooper Tier in the Google Skills Arcade with 50+ official points, shortlisted for Google DeepMind's Gemini 4 Sprints in Pune, the PayPal AI Hackathon where ScamShield came from, and PromptWars before that. Plus Red Hat RH124/RH134 Linux training — 80 hours of it.",
+          "The highlights reel: Google Skills Arcade Trooper Tier, Gemini 4 Sprints in Pune with DeepMind (built a Hindi-first counter-assistant concept for small restaurants there), PayPal's AI hackathon, PromptWars' 24-hour GenAI build, and Red Hat Linux training. Most of it landed in one very busy December.",
+          "Earned in public, mostly: Trooper Tier at Google Skills Arcade, a Gemini 4 Sprint in Pune, ScamShield at the PayPal hackathon, a 24-hour PromptWars prototype, and 80 hours of Red Hat RH124/RH134. I keep the full list in the Recognition section above."],
+        hi:[
+          "December 2026 kuchh zyada hi bhara hua tha. Google Skills Arcade me Trooper Tier, 50+ official points ke saath; Google DeepMind ke Gemini 4 Sprints, Pune ke liye shortlist; PayPal AI Hackathon jahan se ScamShield aaya; aur usse pehle PromptWars. Upar se Red Hat RH124/RH134 Linux training — poore 80 ghante.",
+          "Highlights ye rahe: Google Skills Arcade Trooper Tier, Pune me DeepMind ke saath Gemini 4 Sprints (wahan chhote restaurants ke liye Hindi-first counter-assistant ka concept banaya tha), PayPal ka AI hackathon, PromptWars ka 24-ghante wala GenAI build, aur Red Hat Linux training. Zyadatar ek hi busy December me hua.",
+          "Sab public me kamaya hua hai: Google Skills Arcade me Trooper Tier, Pune me Gemini 4 Sprint, PayPal hackathon me ScamShield, 24 ghante me PromptWars prototype, aur 80 ghante Red Hat RH124/RH134. Poori list upar Recognition section me hai."],
+        moreEn:["The thread through all of it: I show up, build something real under time pressure, and write down what the numbers actually said. Hackathons are basically my second classroom."],
+        moreHi:["In sab me ek hi thread hai — main pahunchta hun, time pressure me kuchh real banata hun, aur numbers jo bolte hain wahi likhta hun. Hackathons meri dusri classroom hain, sach me."],
+        followEn:["Want the story behind any one of those?","Or shall we talk about what I'm building now?"],
+        followHi:["Inme se kisi ek ki kahani sunoge?","Ya ab jo bana raha hun, uski baat karein?"] },
+      { id:"about", name:"me",
+        /* Identity questions get the intro first — who Ajeet is, before
+           any project story. The story lives in moreEn/moreHi, one
+           "tell me more" deeper. */
+        k:["who is ajeet","about ajeet","who are you","about yourself","introduce yourself","introduce","introduction","your intro","tell me about yourself","who is he","yourself","ajeet","bio","what is your name","your name",
+           "tum kaun ho","tum kaun","aap kaun","kaun ho","ajeet kaun hai","ye kaun hai","kaun hai ajeet","apne baare","khud ke baare","tere baare","tumhare baare","aapke baare","ajeet ke baare","apna intro","tumhara intro","intro do apna","naam kya hai","tumhara naam"],
+        en:[
+          "I'm Ajeet Gupta, a Full-Stack & Generative AI Developer from Vadodara, India. I'm in my 4th semester of B.Tech CSE (AI & ML), and I build working software — finished, tested, and honest about its limits. Right now I'm building AroyGo. I'm a Google Skills Arcade Trooper, I took part in the Gemini 4 Sprints in Pune, and I'm open to internships and collaborations.",
+          "Ajeet Gupta — that's me. Vadodara-based, a 4th-semester B.Tech CSE (AI & ML) student, and a Full-Stack & Generative AI Developer who'd rather ship something working than just talk about an idea. AroyGo is what I'm building at the moment. Along the way I've earned Google Skills Arcade Trooper Tier and joined the Gemini 4 Sprints in Pune. Internships and collaborations? Yes, I'm open to both.",
+          "Let me introduce myself properly: I'm Ajeet Gupta from Vadodara, India — a Full-Stack & Generative AI Developer and a 4th-semester B.Tech CSE (AI & ML) student. I build software that actually works, and I say plainly what isn't done yet. Currently that's AroyGo. I'm also a Google Skills Arcade Trooper and a Gemini 4 Sprints Pune participant, and I'm open to internships and collaborations.",
+          "I'm Ajeet Gupta. I'm a 4th-semester B.Tech CSE (AI & ML) student in Vadodara, and the rest of the time I'm a Full-Stack & Generative AI Developer building working software. AroyGo is my current build. Google Skills Arcade Trooper, Gemini 4 Sprints Pune participant — and yes, open to internships and collaborations."],
+        hi:[
+          "Main Ajeet Gupta hun — Vadodara, India se Full-Stack & Generative AI Developer. B.Tech CSE (AI & ML) ke 4th semester me hun aur working software banata hun, finished aur tested wala. Abhi AroyGo bana raha hun. Google Skills Arcade me Trooper Tier mila hai, Gemini 4 Sprints Pune me hissa liya tha, aur internships aur collaborations ke liye open hun.",
+          "Mera naam Ajeet Gupta hai. Vadodara based hun, B.Tech CSE (AI & ML) ka 4th-semester student hun, aur saath me Full-Stack & Generative AI Developer ke roop me asli, chalne wala software banata hun. Is time mera main kaam AroyGo hai. Google Skills Arcade Trooper hun, Gemini 4 Sprints Pune me participant raha hun, aur internships ya collaborations ke liye bilkul open hun.",
+          "Pehle proper intro de dun — main Ajeet Gupta hun, Vadodara, India se. Full-Stack & Generative AI Developer hun aur B.Tech CSE (AI & ML) ke 4th semester me padh raha hun. Meri koshish hoti hai ki software sirf idea na rahe, sach me kaam kare. Abhi AroyGo bana raha hun; Google Skills Arcade me Trooper Tier hai, Gemini 4 Sprints Pune me hissa liya tha, aur internships aur collaborations ke liye open hun.",
+          "Main Ajeet Gupta hun, Vadodara se. B.Tech CSE (AI & ML) ka 4th-semester student hun, aur baaki time Full-Stack & Generative AI Developer — working software banana hi mera kaam hai. Abhi AroyGo par kaam chal raha hai. Google Skills Arcade Trooper hun, Gemini 4 Sprints Pune ka participant raha hun, aur haan, internships aur collaborations ke liye open hun."],
+        moreEn:["The longer version: I got into building because I kept seeing small shops pay for software that wasn't built for them. That thinking turned into AroyGo. Along the way there's been a measured AI scam detector, a production notes app, 41 GitHub repos and a lot of hackathons.",
+          "Outside the editor it's Google Developer Group events, DevFests, and an unreasonable number of hackathon applications. BUILD. LEARN. SHIP. — that's the whole operating system."],
+        moreHi:["Lambi wali kahani ye hai — building me isliye aaya kyunki chhoti dukaanon ko aise software ke paise dete dekha jo unke liye bana hi nahi tha. Wahi soch AroyGo bani. Raaste me ek measured AI scam detector, ek production notes app, 41 GitHub repos aur bahut saare hackathons bhi hue.",
+          "Editor ke bahar Google Developer Group events, DevFests, aur hadd se zyada hackathon applications hain. BUILD. LEARN. SHIP. — bas yahi operating system hai."],
+        followEn:["Want me to walk you through my projects next — AroyGo first, or ScamShield?","Ask me about any of my projects next, or about working with me.","Or are you here about internships?"],
+        followHi:["Ab projects ka tour dun — pehle AroyGo, ya ScamShield?","Mere kisi bhi project ke baare me puchho, ya saath kaam karne ke baare me.","Ya internship ke liye aaye ho?"] },
+      { id:"study", name:"my studies",
+        k:["study","studies","college","university","semester","degree","btech","b.tech","education","student","padhai","padhte","course"],
+        en:[
+          "I'm in my 4th semester of B.Tech CSE (AI & ML), based in Vadodara. Coursework runs alongside the building — AroyGo and hackathons mostly happen in the hours around it. I don't list my university on this page; if it matters for an opportunity, email me and I'll share.",
+          "B.Tech CSE with an AI & ML specialization, 4th semester. The degree gives me the theory; hackathons and AroyGo give me the deadlines. Both are teaching me things the other can't."],
+        hi:[
+          "B.Tech CSE (AI & ML) ke 4th semester me hun, Vadodara based. Padhai building ke saath-saath chalti hai — AroyGo aur hackathons zyadatar uske aas-paas ke ghanton me hote hain. University ka naam is page par nahi dala hai; kisi opportunity ke liye zaroori ho to email kar do, bata dunga.",
+          "B.Tech CSE, AI & ML specialization, 4th semester. Degree theory deti hai; hackathons aur AroyGo deadlines dete hain. Dono wo sikhate hain jo dusra nahi sikha sakta."],
+        moreEn:["Right now the learning focus is GenAI evaluation — held-out sets, precision and recall over vibes. It's the unglamorous part of AI work, and it's where most demos quietly fall apart."],
+        moreHi:["Abhi seekhne ka focus GenAI evaluation hai — held-out sets, vibes ki jagah precision aur recall. AI ka yehi wo hissa hai jo glamorous nahi hai, aur jahan zyadatar demos chup-chaap gir jaate hain."],
+        followEn:["Want to know what I'm building alongside it?"],
+        followHi:["Saath me kya bana raha hun, wo bataun?"] },
+      { id:"location", name:"where I am",
+        k:["where","location","based","city","vadodara","remote","kahan","rehte","rehta"],
+        en:[
+          "Vadodara, India — that's home base. For internships and collaborations, remote works well; anything else, we can talk it through by email.",
+          "I'm based in Vadodara. Most of my work already happens remotely and in public on GitHub, so distance hasn't been much of a barrier so far."],
+        hi:[
+          "Vadodara, India — yahi home base hai. Internships aur collaborations ke liye remote bilkul chalega; baaki kuchh ho to email par baat kar lete hain.",
+          "Vadodara based hun. Mera zyadatar kaam waise bhi remote aur GitHub par public hota hai, to doori ab tak zyada rukawat bani nahi."],
+        moreEn:["The clock in the hero up top is my local time, ticking live — handy if you're checking whether it's a reasonable hour to expect a reply."],
+        moreHi:["Upar hero me jo clock hai, wahi mera local time hai, live tick karta hua — reply ki ummeed rakhne se pehle dekh lena ki time sahi hai ya nahi."],
+        followEn:["Thinking of working together?"],
+        followHi:["Saath kaam karne ka soch rahe ho?"] },
+      { id:"internship", name:"working with me", link:"mailto:ajeetgupta80045@gmail.com",
+        k:["internship","internships","hire","hiring","job","available","availability","open to","collaborat","team","work with","opportunity","kaam chahiye"],
+        en:[
+          "Yes — genuinely open to it. Internships, hackathon teams that need a full-stack + AI person, collaborations… and the first restaurants willing to pilot AroyGo. Email reaches me fastest: ajeetgupta80045@gmail.com",
+          "That's exactly what this page is for. I'm looking for internships and good teams to build with — full-stack and applied AI is my lane. Tell me what you're making at ajeetgupta80045@gmail.com and I'll reply properly, not with a template.",
+          "Open to internships, hackathon teams and collaborations, yes. One honest note: I'm in my 4th semester, so I'm at my best where building and learning happen together. Email me at ajeetgupta80045@gmail.com and let's talk specifics."],
+        hi:[
+          "Haan — sach me open hun iske liye. Internships, hackathon teams jinko full-stack + AI wala banda chahiye, collaborations… aur wo pehle restaurants jo AroyGo pilot karne ko taiyaar hon. Email sabse tez pahuncha hai: ajeetgupta80045@gmail.com",
+          "Ye page hai hi isiliye. Internships aur achhi teams dhoondh raha hun jinke saath build kar sakun — full-stack aur applied AI meri lane hai. Tum kya bana rahe ho, ajeetgupta80045@gmail.com par batao, template wala nahi, proper reply milega.",
+          "Internships, hackathon teams, collaborations — sab ke liye open hun. Ek honest baat: 4th semester me hun, to wahan sabse best hun jahan building aur learning saath-saath ho. ajeetgupta80045@gmail.com par email karo, specifics par baat karte hain."],
+        moreEn:["What I bring: I ship finished things, I measure AI claims instead of vibing them, and I say what's not done yet. If that sounds like your team, my inbox is open."],
+        moreHi:["Main kya laata hun: finished cheezein ship karta hun, AI claims ko vibe nahi, measure karta hun, aur jo nahi hua wo bol deta hun. Agar ye tumhari team jaisa lagta hai, to inbox khula hai."],
+        followEn:["Want my GitHub or LinkedIn before you write?"],
+        followHi:["Likhne se pehle GitHub ya LinkedIn de dun?"] },
+      { id:"contact", name:"contacting me",
+        k:["contact","email","reach","message","talk","sampark","baat karni","connect"],
+        en:[
+          "Email is best — it's where I actually reply: ajeetgupta80045@gmail.com. I'm also on LinkedIn (https://www.linkedin.com/in/ajeetgupta-dev/), GitHub (https://github.com/gajit9147-dev) and Instagram (https://www.instagram.com/_ajeetgupta_07/), but work talk belongs in the inbox.",
+          "Write to ajeetgupta80045@gmail.com and you'll get a real reply. LinkedIn works too if that's your habit; GitHub if you want to see code first and talk after."],
+        hi:[
+          "Email sabse best hai — wahi main sach me reply karta hun: ajeetgupta80045@gmail.com. LinkedIn (https://www.linkedin.com/in/ajeetgupta-dev/), GitHub (https://github.com/gajit9147-dev) aur Instagram (https://www.instagram.com/_ajeetgupta_07/) par bhi hun, lekin kaam ki baat inbox me hi achhi lagti hai.",
+          "ajeetgupta80045@gmail.com par likho, proper reply milega. LinkedIn bhi chalega agar wahi aadat hai; GitHub tab jab pehle code dekhna ho, baat baad me."],
+        moreEn:["No phone number here, deliberately — email keeps everything in one place and I never miss it."],
+        moreHi:["Phone number yahan jaan-boojh kar nahi hai — email se sab ek jagah rehta hai aur kuchh miss nahi hota."],
+        followEn:["Anything you want to know before you write?"],
+        followHi:["Likhne se pehle kuchh aur jaanna hai?"] },
+      { id:"github", name:"my GitHub", link:"https://github.com/gajit9147-dev",
+        k:["github","repo","repos","repositories","code","open source"],
+        en:[
+          "https://github.com/gajit9147-dev — 41 repositories: the polished builds like ScamShield, hackathon experiments, and the half-finished ideas I keep in public anyway. Building in public is kind of the point.",
+          "My GitHub is where the receipts live: 41 repos at https://github.com/gajit9147-dev. Start with ScamShield if you want tests and measured numbers; wander if you want the experiments."],
+        hi:[
+          "https://github.com/gajit9147-dev — 41 repositories: ScamShield jaise polished builds, hackathon experiments, aur wo aadhe-adhoore ideas jo main phir bhi public rakhta hun. Public me build karna hi to point hai.",
+          "GitHub par hi saare saboot hain: 41 repos https://github.com/gajit9147-dev par. Tests aur measured numbers chahiye to ScamShield se shuru karo; experiments dekhne hon to bas ghoom lo."],
+        moreEn:["AroyGo's code lives in a private repo while it's pre-launch, which is why you won't find the flagship there yet. Everything else is fair game."],
+        moreHi:["AroyGo ka code pre-launch hone ki wajah se private repo me hai, isliye flagship wahan abhi nahi milega. Baaki sab khula hai."],
+        followEn:["Want me to point you at a specific project?"],
+        followHi:["Kisi specific project ki taraf ishara karun?"] },
+      { id:"social", name:"my profiles",
+        k:["instagram","insta","linkedin"],
+        en:[
+          "LinkedIn is https://www.linkedin.com/in/ajeetgupta-dev/ for the professional trail, and Instagram is https://www.instagram.com/_ajeetgupta_07/ for everything else. For anything work-related, email or LinkedIn will reach me faster than DMs.",
+          "You'll find me on LinkedIn (https://www.linkedin.com/in/ajeetgupta-dev/) and Instagram (https://www.instagram.com/_ajeetgupta_07/). I post the building journey; the inbox is still where real conversations happen."],
+        hi:[
+          "LinkedIn hai https://www.linkedin.com/in/ajeetgupta-dev/ professional trail ke liye, aur Instagram https://www.instagram.com/_ajeetgupta_07/ baaki sab ke liye. Kaam ki baat ho to email ya LinkedIn DM se tez pahunchega.",
+          "LinkedIn (https://www.linkedin.com/in/ajeetgupta-dev/) aur Instagram (https://www.instagram.com/_ajeetgupta_07/) dono par mil jaunga. Building journey wahan post karta hun; asli baatcheet phir bhi inbox me hoti hai."],
+        moreEn:["GitHub's the third leg — https://github.com/gajit9147-dev — if code says more to you than posts do."],
+        moreHi:["Teesra pair GitHub hai — https://github.com/gajit9147-dev — agar code tumse posts se zyada bolta hai."],
+        followEn:["Anything else you're curious about?"],
+        followHi:["Aur kuchh jaanna hai?"] },
+      { id:"phone", name:"my number",
+        k:["phone","number","whatsapp","call","mobile"],
+        en:[
+          "I keep my number off the public page — not secrecy, just inbox hygiene. Email at ajeetgupta80045@gmail.com reaches me reliably and I do reply.",
+          "No public number, sorry. But I'm not hard to reach: ajeetgupta80045@gmail.com, or LinkedIn if you prefer. Both get real answers."],
+        hi:[
+          "Number public page par nahi rakhta — chhupana nahi hai, bas inbox ki safai hai. ajeetgupta80045@gmail.com par email pakka pahuncha hai aur reply bhi milta hai.",
+          "Public number nahi hai, sorry. Lekin pahunchna mushkil bhi nahi: ajeetgupta80045@gmail.com, ya LinkedIn agar wo pasand hai. Dono par asli jawab milta hai."],
+        moreEn:["If it's urgent and work-related, put that in the email subject — it genuinely helps me prioritise."],
+        moreHi:["Agar urgent aur kaam ka hai, to email ke subject me likh dena — sach me priority dene me madad milti hai."],
+        followEn:["What were you hoping to talk about? Maybe I can answer it right here."],
+        followHi:["Kis baare me baat karni thi? Shayad yahi jawab de dun."] },
+      { id:"price", name:"AroyGo pricing",
+        k:["price","cost","charge","pricing","pay","kitna","daam"],
+        en:[
+          "Honest answer: AroyGo is pre-launch, so there's no public pricing to quote yet — anyone giving you a number today would be inventing it. If you're a restaurant interested in piloting, email ajeetgupta80045@gmail.com and we'll talk fit first, money second.",
+          "No price list yet, because there's no launched product yet. What I can promise is the model: no order commission, owners keep what they earn. For pilot conversations, ajeetgupta80045@gmail.com is the door."],
+        hi:[
+          "Honest jawab: AroyGo pre-launch hai, to abhi koi public pricing quote karne ko hai hi nahi — aaj jo number de, wo bana raha hoga. Restaurant ho aur pilot me interest hai, to ajeetgupta80045@gmail.com par email karo; pehle fit ki baat, paisa baad me.",
+          "Price list abhi nahi hai, kyunki launched product hi abhi nahi hai. Jo promise kar sakta hun wo model hai: order par commission nahi, owner ki kamaai owner ki. Pilot ki baat ke liye ajeetgupta80045@gmail.com hi darwaza hai."],
+        moreEn:["The whole point of AroyGo is that small restaurants stop bleeding commission — so whatever pricing eventually looks like, it has to respect that, or the product has failed its own idea."],
+        moreHi:["AroyGo ka poora point hi ye hai ki chhote restaurants ka commission wala khoon ruk jaye — to pricing jo bhi bane, use is baat ki izzat karni hogi, warna product apne hi idea par fail hai."],
+        followEn:["Are you asking for a restaurant of your own?"],
+        followHi:["Apne restaurant ke liye puchh rahe ho?"] },
+      { id:"resume", name:"my resume",
+        k:["resume","cv","biodata"],
+        en:[
+          "There's no resume download on this page yet — I'd rather send you the current one than leave a stale PDF lying around. Email ajeetgupta80045@gmail.com and I'll send the latest; LinkedIn (https://www.linkedin.com/in/ajeetgupta-dev/) has the same story in the meantime.",
+          "Not hosted here, deliberately. Ask at ajeetgupta80045@gmail.com and the newest version lands in your inbox; everything on this page is already the honest summary of it."],
+        hi:[
+          "Is page par resume download abhi nahi hai — purana PDF pada rahe, usse achha hai main current wala bhej dun. ajeetgupta80045@gmail.com par email karo, latest bhej dunga; tab tak LinkedIn (https://www.linkedin.com/in/ajeetgupta-dev/) par wahi kahani hai.",
+          "Yahan host nahi kiya hai, jaan-boojh kar. ajeetgupta80045@gmail.com par maango, sabse naya version inbox me aa jayega; is page par jo hai, wahi uska honest summary hai."],
+        moreEn:["If it helps, tell me what role it's for — I'll point you at the projects that matter most for it."],
+        moreHi:["Madad ho to ye bhi bata dena ki kis role ke liye hai — uske hisaab se sabse relevant projects ki taraf ishara kar dunga."],
+        followEn:["Want the project tour while you wait?"],
+        followHi:["Tab tak projects ka tour le lo?"] },
+      { id:"snap", name:"Snap to Menu",
+        k:["snap to menu","snap"],
+        en:[
+          "Snap to Menu is one of my builds, but its latest details aren't on this page and I won't improvise them. Its current state lives on my GitHub: https://github.com/gajit9147-dev — or ask me by email and I'll give you the real update.",
+          "That one's real, but this page doesn't carry its current status, and guessing would break my own rule. Check https://github.com/gajit9147-dev, or email me for the honest latest."],
+        hi:[
+          "Snap to Menu mera hi ek build hai, lekin uski latest details is page par nahi hain aur main bana kar nahi bolunga. Uski current haalat GitHub par hai: https://github.com/gajit9147-dev — ya email par puchh lo, asli update dunga.",
+          "Wo real hai, bas is page par uska current status nahi hai, aur guess karna mere apne rule ke khilaf hai. https://github.com/gajit9147-dev dekh lo, ya email kar do honest latest ke liye."],
+        moreEn:["The projects I can talk about in full detail here are AroyGo, ScamShield, InnerVoice and Project DNA."],
+        moreHi:["Jin projects par yahan poori detail de sakta hun, wo hain AroyGo, ScamShield, InnerVoice aur Project DNA."],
+        followEn:["Shall I tell you about one of those instead?"],
+        followHi:["Unme se kisi ek ke baare me bataun?"] },
+      { id:"greeting", name:"hello",
+        k:["hello","hi","hey","namaste","hii","kaise ho","kya haal","good morning","good evening"],
+        en:[
+          "Hey, good to see you here. I'm Ajeet.ai — I know my way around Ajeet's projects, skills and availability. What brought you by?",
+          "Hello! Ask me anything about the work — AroyGo, ScamShield, the hackathon trail, or whether I'm open to internships. English or Hinglish, both work.",
+          "Hi there. I can give you the tour, or jump straight to whatever you came for. What's on your mind?"],
+        hi:[
+          "Arre, welcome! Main Ajeet.ai hun — Ajeet ke projects, skills aur availability, sab pata hai mujhe. Batao, kaise aana hua?",
+          "Namaste! Kaam ke baare me kuchh bhi puchho — AroyGo, ScamShield, hackathons, ya internship ke liye open hun ya nahi. Hinglish me hi baat karte hain, comfortable raho.",
+          "Haan bhai, bolo! Tour dun poora, ya seedha wahi bataun jiske liye aaye ho?"],
+        moreEn:["Still here, still happy to talk. Projects, skills, achievements — pick a thread."],
+        moreHi:["Yahi hun, baat karne ko taiyaar. Projects, skills, achievements — ek thread pakdo."],
+        followEn:["Want the quick tour of my projects?"],
+        followHi:["Projects ka quick tour dun?"] },
+      { id:"thanks", name:"thanks",
+        k:["thank","thanks","great","nice","cool","awesome","dhanyavaad","shukriya","badhiya","mast"],
+        en:[
+          "Anytime — glad it was useful. If you'd like to talk for real, my inbox is open: ajeetgupta80045@gmail.com",
+          "Appreciate that. And if curiosity survives this chat, GitHub has 41 repos worth of it: https://github.com/gajit9147-dev",
+          "You're welcome. BUILD. LEARN. SHIP. — come back anytime."],
+        hi:[
+          "Kabhi bhi — khushi hui kaam aaya. Asli baat karni ho to inbox khula hai: ajeetgupta80045@gmail.com",
+          "Shukriya! Aur curiosity bachi ho to GitHub par 41 repos pade hain: https://github.com/gajit9147-dev",
+          "Welcome bhai. BUILD. LEARN. SHIP. — kabhi bhi aa jana."],
+        moreEn:["Seriously though — if something here sparked an idea, email beats wondering: ajeetgupta80045@gmail.com"],
+        moreHi:["Sach me — yahan kuchh idea spark hua ho to sochne se achha email hai: ajeetgupta80045@gmail.com"],
+        followEn:["Anything else before you go?"],
+        followHi:["Jaane se pehle kuchh aur?"] }
+    ];
+    var FALLBACK = {
+      en:[
+        "Hmm, that one's outside my notes — and I'd rather say so than improvise an answer about myself. I can go deep on AroyGo, ScamShield, InnerVoice, my skills or achievements though. Or email the real me: ajeetgupta80045@gmail.com",
+        "I don't have that, honestly. What I do have is the full story on my projects, skills, hackathons and availability — want any of those? For the rest, ajeetgupta80045@gmail.com reaches the human.",
+        "Good question, wrong database — that detail isn't something I keep here, and guessing about myself would be a bad look. Try me on AroyGo or ScamShield, or write to ajeetgupta80045@gmail.com"],
+      hi:[
+        "Hmm, ye wala mere notes se bahar hai — aur bana kar jawab dene se achha hai bol dun. AroyGo, ScamShield, InnerVoice, skills ya achievements par poori detail de sakta hun. Ya asli mujhe email kar do: ajeetgupta80045@gmail.com",
+        "Sach bolun to ye mere paas nahi hai. Jo hai wo hai projects, skills, hackathons aur availability ki poori kahani — unme se kuchh sunoge? Baaki ke liye ajeetgupta80045@gmail.com par insaan mil jayega.",
+        "Sawal achha hai, database galat hai — ye detail yahan rakhta hi nahi, aur khud ke baare me guess karna bura lagega. AroyGo ya ScamShield par try karo, ya ajeetgupta80045@gmail.com par likh do."]
+    };
+    var OPENERS = {
+      en:["", "", "Good question. ", "Glad you asked. ", "Happy to share. "],
+      hi:["", "", "Achha sawal hai. ", "Haan, bilkul. ", "Ye batane me khushi hogi. "]
+    };
+
+    var HINGLISH_WORDS = ["kya","kaise","kaisa","kaisi","hai","hain","hoon","batao","bata","chahiye","mujhe","tum","tumhara","tumhari","aap","aapka","nahi","nahin","aur","bhai","kab","kahan","kyun","kyu","acha","accha","theek","thik","raha","rahe","rahi","wala","wali","banaya","banayi","padhai","rehte","rehta","sampark","kuchh","samjhao","dikhao","yaar","matlab","sakte","sakta","hoga","milega","karna","karo","baare","sunoge","bataun"];
+    function detectLang(q) {
+      if (/[\u0900-\u097F]/.test(q)) return "hi";
+      if (/\b(link do|bhej do|bata do)\b/i.test(q)) return "hi";
+      var words = " " + q.toLowerCase().replace(/[^a-z ]/g, " ") + " ";
+      for (var i = 0; i < HINGLISH_WORDS.length; i++) {
+        if (words.indexOf(" " + HINGLISH_WORDS[i] + " ") !== -1) return "hi";
+      }
+      return "en";
+    }
+    var lastEntry = null, lastLang = "en", lastOpener = null, moreIndex = 0;
+    function pickVariant(entry, lang) {
+      var list = entry[lang] || entry.en;
+      var key = "_last_" + lang;
+      var idx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && idx === entry[key]) idx = (idx + 1 + Math.floor(Math.random() * (list.length - 1))) % list.length;
+      entry[key] = idx;
+      return list[idx];
+    }
+    function pickFrom(list, avoidKey, holder) {
+      if (!list || !list.length) return "";
+      var idx = Math.floor(Math.random() * list.length);
+      if (list.length > 1 && holder && idx === holder[avoidKey]) idx = (idx + 1) % list.length;
+      if (holder) holder[avoidKey] = idx;
+      return list[idx];
+    }
+    var CONTINUERS = {
+      en:["", "Sure — ", "Going a bit deeper: "],
+      hi:["", "Haan, aur suno — ", "Detail me jaun to — "]
+    };
+    function compose(entry, lang, coreText, mode) {
+      /* identity answers start with the intro itself, no opener in front */
+      var opener = (entry.id === "greeting" || entry.id === "thanks" || entry.id === "about") ? ""
+        : pickFrom(mode === "more" ? CONTINUERS[lang] : OPENERS[lang], "_opener", entry);
+      if (opener && opener === lastOpener) opener = "";
+      lastOpener = opener || null;
+      var text = opener + coreText;
+      var follows = lang === "hi" ? entry.followHi : entry.followEn;
+      if (follows && follows.length && Math.random() < 0.8) {
+        text += "\n\n" + pickFrom(follows, "_follow_" + lang, entry);
+      }
+      return text;
+    }
+    function findEntry(q) {
+      var text = " " + q.toLowerCase().replace(/[^a-z0-9. ]/g, " ") + " ";
+      /* Strong identity phrasings always get the intro-first answer,
+         even if the same sentence also mentions a project. Weaker
+         mentions ("about Ajeet's projects") still go through scoring
+         below, so a specific topic can win those. */
+      if (/\b(who is ajeet|who are you|introduce yourself|tell me about yourself|what is your name|tum kaun|aap kaun|kaun ho tum|ajeet kaun hai|ye kaun hai|kaun hai ajeet|apne baare|khud ke baare|apna intro|tumhara intro|tumhara naam)\b/.test(text)) {
+        for (var i = 0; i < KB.length; i++) if (KB[i].id === "about") return KB[i];
+      }
+      var best = null, bestScore = 0;
+      KB.forEach(function (entry) {
+        var score = 0;
+        entry.k.forEach(function (key) {
+          var hit = key.length <= 3
+            ? new RegExp("\\b" + key + "\\b").test(text)
+            : text.indexOf(key) !== -1;
+          if (hit) score += key.length > 4 ? 2 : 1;
+        });
+        if (score > bestScore) { bestScore = score; best = entry; }
+      });
+      return bestScore > 0 ? best : null;
+    }
+    function replyFor(q) {
+      var lang = detectLang(q);
+      var norm = " " + q.toLowerCase().replace(/[^a-z ]/g, " ") + " ";
+      var entry = findEntry(q);
+      var wantsMore = /\b(aur batao|aur detail|more detail|tell me more|more about|aage batao|detail me|detail mein|elaborate|expand|continue|haan|haa|yes|yep|sure|ok batao|aur sunao|phir)\b/.test(norm);
+      var wantsLink = /\b(link|url|website|site kholo|kholo|open karo)\b/.test(norm);
+
+      /* "aur detail chahiye?" / "tell me more" continues the last topic
+         with a deeper layer, then fresh phrasings — never the same text. */
+      if (wantsMore && lastEntry && (!entry || entry === lastEntry || entry.id === "greeting")) {
+        var moreList = lang === "hi" ? lastEntry.moreHi : lastEntry.moreEn;
+        var core;
+        if (moreList && moreIndex < moreList.length) {
+          core = moreList[moreIndex++];
+        } else {
+          core = pickVariant(lastEntry, lang);
+        }
+        lastLang = lang;
+        return compose(lastEntry, lang, core, "more");
+      }
+      if (!entry && wantsLink && lastEntry && lastEntry.link && lastEntry.link.indexOf("http") === 0) {
+        entry = lastEntry;
+      }
+      if (!entry) {
+        lastLang = lang;
+        return pickFrom(FALLBACK[lang], "_fb_" + lang, FALLBACK);
+      }
+      if (entry !== lastEntry) moreIndex = 0;
+      lastEntry = entry;
+      lastLang = lang;
+      if (wantsLink && entry.link && entry.link.indexOf("http") === 0) {
+        var linkLines = lang === "hi"
+          ? ["Ye lo, " + entry.name + " ka link: " + entry.link + " — khol ke dekho, phir kuchh puchhna ho to main yahi hun.",
+             "Bilkul, ye raha: " + entry.link + " — " + entry.name + " wahi milega. Dekh kar batao kaisa laga."]
+          : ["Here you go — " + entry.name + " lives at " + entry.link + ". Take a look, and I'm right here if questions follow.",
+             "Of course: " + entry.link + " — that's " + entry.name + ". Tell me what you think once you've seen it."];
+        return pickFrom(linkLines, "_link_" + lang, entry);
+      }
+      return compose(entry, lang, pickVariant(entry, lang));
+    }
+
+    function renderRich(div, text) {
+      div.textContent = "";
+      var parts = text.split(/(https:\/\/[^\s)]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g);
+      parts.forEach(function (part) {
+        if (/^https:\/\//.test(part)) {
+          var a = document.createElement("a");
+          a.href = part; a.target = "_blank"; a.rel = "noopener"; a.textContent = part.replace("https://", "");
+          div.appendChild(a);
+        } else if (/@/.test(part) && /\./.test(part)) {
+          var m = document.createElement("a");
+          m.href = "mailto:" + part; m.textContent = part;
+          div.appendChild(m);
+        } else {
+          div.appendChild(document.createTextNode(part));
+        }
+      });
+    }
+    function nearBottom() {
+      return chatLog.scrollHeight - chatLog.scrollTop - chatLog.clientHeight < 100;
+    }
+    function scrollChat() { chatLog.scrollTop = chatLog.scrollHeight; }
+    function addMsg(text, who) {
+      var div = document.createElement("div");
+      div.className = "msg " + who;
+      if (who === "bot") renderRich(div, text); else div.textContent = text;
+      chatLog.appendChild(div);
+      scrollChat();
+      return div;
+    }
+
+    /* Replies arrive the way a person types them: a thinking pause with
+       animated dots, then words streaming in with a cursor. Sending a new
+       question mid-stream finishes the current reply instantly first. */
+    var pending = null;
+    function finishPending() {
+      if (!pending) return;
+      var p = pending;
+      pending = null;
+      if (p.timer) clearTimeout(p.timer);
+      if (p.typingEl) p.typingEl.remove();
+      if (p.div) renderRich(p.div, p.text);
+      else addMsg(p.text, "bot");
+      scrollChat();
+    }
+    function streamReply(text) {
+      var div = document.createElement("div");
+      div.className = "msg bot";
+      chatLog.appendChild(div);
+      scrollChat();
+      if (reduced) { renderRich(div, text); scrollChat(); return; }
+      var tokens = text.split(/(\s+)/);
+      var i = 0, shown = "";
+      var cursor = document.createElement("span");
+      cursor.className = "stream-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      cursor.textContent = "▍";
+      pending = { div: div, text: text, timer: null, typingEl: null };
+      var step = function () {
+        if (!pending || pending.div !== div) return;
+        var stick = nearBottom();
+        var chunk = 1 + Math.floor(Math.random() * 3);
+        while (chunk-- > 0 && i < tokens.length) shown += tokens[i++];
+        div.textContent = shown;
+        div.appendChild(cursor);
+        if (stick) scrollChat();
+        if (i < tokens.length) {
+          pending.timer = setTimeout(step, 16 + Math.random() * 34);
+        } else {
+          pending = null;
+          renderRich(div, text);
+          if (stick) scrollChat();
+        }
+      };
+      step();
+    }
+    function ask(q) {
+      q = q.trim();
+      if (!q) return;
+      hideChips();
+      finishPending();
+      addMsg(q, "user");
+      var reply = replyFor(q);
+      if (reduced) { addMsg(reply, "bot"); return; }
+      var typing = document.createElement("div");
+      typing.className = "msg bot typing";
+      typing.setAttribute("aria-label", "Ajeet.ai is thinking");
+      typing.innerHTML = "<span></span><span></span><span></span>";
+      chatLog.appendChild(typing);
+      scrollChat();
+      pending = { div: null, text: reply, typingEl: typing, timer: null };
+      pending.timer = setTimeout(function () {
+        if (!pending || pending.typingEl !== typing) return;
+        pending = null;
+        typing.remove();
+        streamReply(reply);
+      }, 480 + Math.random() * 520);
+    }
+
+    var chatChips = document.getElementById("chatChips");
+    function hideChips() {
+      /* suggestions are a starting point only — once anything is asked, they're gone */
+      if (chatChips && !chatChips.hidden) chatChips.hidden = true;
+    }
+    /* the greeting rotates too, and quietly invites Hinglish */
+    var greetingEl = document.getElementById("chatGreeting");
+    if (greetingEl) {
+      var greetings = [
+        "Hi, I'm Ajeet.ai — I know my way around Ajeet's projects, skills and availability. Ask in English or Hinglish, whichever feels natural.",
+        "Hey! Ajeet.ai here. AroyGo, ScamShield, hackathons, internships — puchho jo puchhna hai, English ya Hinglish dono chalega.",
+        "Hello, good to see you. I can give you the tour of Ajeet's work, or jump straight to whatever you came for."
+      ];
+      greetingEl.textContent = greetings[Math.floor(Math.random() * greetings.length)];
+    }
+
+    /* Lock the page behind the panel: pinning the body (instead of only
+       overflow:hidden) is what stops iOS Safari scrolling/rubber-banding it.
+       The scroll position is restored exactly on close. */
+    var savedScrollY = 0, scrollLocked = false;
+    function lockScroll() {
+      if (scrollLocked) return;
+      scrollLocked = true;
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
+      var sbw = window.innerWidth - document.documentElement.clientWidth;
+      if (sbw > 0) rootEl.style.setProperty("--chat-sbw", sbw + "px");
+      rootEl.classList.add("chat-open");
+      document.body.classList.add("chat-open");
+      document.body.style.top = (-savedScrollY) + "px";
+    }
+    function unlockScroll() {
+      if (!scrollLocked) return;
+      scrollLocked = false;
+      rootEl.classList.remove("chat-open");
+      document.body.classList.remove("chat-open");
+      document.body.style.top = "";
+      rootEl.style.removeProperty("--chat-sbw");
+      var prevBehavior = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = "auto";
+      window.scrollTo(0, savedScrollY);
+      rootEl.style.scrollBehavior = prevBehavior;
+      onScroll();
+    }
+    function focusNoScroll(el) {
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    }
+    function setOpen(open) {
+      if (open) lockScroll();
+      chatPanel.hidden = !open;
+      chatFab.setAttribute("aria-expanded", open ? "true" : "false");
+      chatFab.style.display = open ? "none" : "";
+      if (!open) unlockScroll();
+      /* autofocus only where there's a real keyboard — on touch it would
+         pop the keyboard up and shove the page around */
+      if (open && window.matchMedia("(pointer:fine)").matches) {
+        setTimeout(function () { focusNoScroll(chatInput); }, 60);
+      }
+    }
+    chatFab.addEventListener("click", function () { setOpen(true); });
+    document.getElementById("chatClose").addEventListener("click", function () { setOpen(false); focusNoScroll(chatFab); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !chatPanel.hidden) { setOpen(false); focusNoScroll(chatFab); }
+    });
+    /* Belt and braces against scroll chaining: while the panel is open,
+       wheel/touch-drag anywhere except inside the message list (and at the
+       list's edges, where it would chain) does nothing to the page behind. */
+    document.addEventListener("wheel", function (e) {
+      if (chatPanel.hidden) return;
+      if (!chatLog.contains(e.target)) { e.preventDefault(); return; }
+      var atTop = chatLog.scrollTop <= 0;
+      var atBottom = chatLog.scrollTop + chatLog.clientHeight >= chatLog.scrollHeight - 1;
+      if ((atTop && e.deltaY < 0) || (atBottom && e.deltaY > 0)) e.preventDefault();
+    }, { passive: false });
+    var lastTouchY = null;
+    document.addEventListener("touchstart", function (e) {
+      lastTouchY = e.touches.length === 1 ? e.touches[0].clientY : null;
+    }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (chatPanel.hidden || e.touches.length !== 1) return;
+      var y = e.touches[0].clientY;
+      var dy = lastTouchY === null ? 0 : y - lastTouchY;
+      lastTouchY = y;
+      if (!chatLog.contains(e.target)) { e.preventDefault(); return; }
+      var atTop = chatLog.scrollTop <= 0;
+      var atBottom = chatLog.scrollTop + chatLog.clientHeight >= chatLog.scrollHeight - 1;
+      if ((atTop && dy > 0) || (atBottom && dy < 0)) e.preventDefault();
+    }, { passive: false });
+    chatForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ask(chatInput.value);
+      chatInput.value = "";
+    });
+    document.querySelectorAll("#chatChips .chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        ask(chip.textContent);
+        if (window.matchMedia("(pointer:fine)").matches) focusNoScroll(chatInput);
+      });
+    });
+  }
+})();
+</script>
+<script>
+(function(){var b=document.getElementById("burger"),m=document.getElementById("mobileMenu");
+if(!b||!m)return;
+b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"\u00d7":"\u2630";});
+m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){m.classList.remove("open");b.textContent="\u2630";});});
+document.addEventListener("click",function(e){if(m.classList.contains("open")&&!m.contains(e.target)&&e.target!==b){m.classList.remove("open");b.textContent="\u2630";}});
+})();
+</script>
+<script type="module">
+/* Voice input for the Ajeet.ai chat. TinyASR runs in this tab (see tinyasr-voice.js), so the
+   audio never leaves the browser: nothing is uploaded to be transcribed. */
+const micBtn = document.getElementById('chatMic');
+const chatInput = document.getElementById('chatInput');
+const chatForm = document.getElementById('chatForm');
+const chatPanel = document.getElementById('chatPanel');
+const voiceNote = document.getElementById('chatVoice');
+const PLACEHOLDER = 'Ask in English or Hinglish…';
+
+let rec = null;          // the recording in progress, if any
+let drop = false;        // this recording ends without sending (panel closed, tab hidden)
+
+function note(text) {
+  voiceNote.textContent = text || '';
+  voiceNote.hidden = !text;
+}
+
+function setPhase(phase) {
+  const listening = phase === 'listening';
+  micBtn.classList.toggle('listening', listening);
+  micBtn.textContent = listening ? '■' : (phase === 'starting' || phase === 'finishing') ? '…' : '🎙';
+  micBtn.setAttribute('aria-pressed', String(listening));
+  micBtn.setAttribute('aria-label', listening ? 'Stop listening' : 'Ask by voice (TinyASR, on-device)');
+  chatInput.placeholder = listening ? 'Bolo… rukne ke liye ■ dabao'
+    : phase === 'starting' ? 'Mic on kar raha hoon…'
+    : phase === 'finishing' ? 'Text likh raha hoon…'
+    : PLACEHOLDER;
+}
+
+/* hand the transcript to the chat the way the Send button does */
+function send(text) {
+  chatInput.value = text;
+  if (typeof chatForm.requestSubmit === 'function') chatForm.requestSubmit();
+  else chatForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+}
+
+/* stop the recording; keep = false throws the transcript away (a closed panel is not a question) */
+function finish(keep) {
+  if (!rec) return;
+  drop = !keep;
+  rec.stop();
+  setPhase('finishing');
+}
+
+micBtn.addEventListener('click', async () => {
+  if (rec) { finish(true); return; }
+  setPhase('starting');
+  note('');
+  let r = null;
+  try {
+    const { createRecognizer } = await import('./tinyasr-voice.js');
+    r = await createRecognizer({ lang: 'hi' });
+    rec = r;
+    r.on('state', state => {
+      if (state === 'listening') { setPhase('listening'); note(''); }
+      else if (state === 'silent') note('Mic se awaaz nahi aa rahi — phone me mic allow hai na? Dobara try karo.');
+      else if (state === 'finishing') setPhase('finishing');
+    });
+    r.on('progress', part => {
+      if (rec === r) note('Voice model download ho raha hai: ' + Math.round(part * 100) + '% — abhi bolna shuru kar sakte ho.');
+    });
+    r.on('partial', text => {
+      if (rec === r && text) chatInput.value = text;
+    });
+    r.on('final', text => {
+      const said = drop ? '' : (text || '').trim();
+      const wasCurrent = rec === r;
+      drop = false;
+      if (wasCurrent) rec = null;
+      if (wasCurrent || !rec) setPhase('idle');
+      if (said) { send(said); return; }
+      chatInput.value = '';
+      if (!chatPanel.hidden && wasCurrent) note('Kuch sunai nahi diya — mic ke paas bolke dobara try karo.');
+    });
+    r.on('error', message => {
+      if (rec === r) rec = null;
+      setPhase('idle');
+      note('Voice nahi chala: ' + message);
+    });
+    await r.start();
+  } catch (err) {
+    if (rec === r) rec = null;
+    setPhase('idle');
+    const name = err && err.name ? err.name : '';
+    note(name === 'NotAllowedError'
+      ? 'Mic ki permission nahi mili — browser me allow karke dobara dabao.'
+      : 'Voice nahi chala: ' + (err && err.message ? err.message : err));
+    if (r) r.stop();
+  }
+});
+
+/* a recording never outlives the panel or the tab, and closing the panel does not ask a question */
+document.getElementById('chatClose').addEventListener('click', () => finish(false));
+document.addEventListener('visibilitychange', () => { if (document.hidden) finish(false); });
+</script>
+</body>
+</html>
