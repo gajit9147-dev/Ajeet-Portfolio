@@ -1611,7 +1611,8 @@ document.addEventListener("click",function(e){if(m.classList.contains("open")&&!
 </script>
 <script type="module">
 /* Voice input for the Ajeet.ai chat. TinyASR runs in this tab (see tinyasr-voice.js), so the
-   audio never leaves the browser: nothing is uploaded to be transcribed. */
+   audio never leaves the browser: nothing is uploaded to be transcribed. Speaking fills the
+   box; nothing is sent until the Send button is tapped. */
 const micBtn = document.getElementById('chatMic');
 const chatInput = document.getElementById('chatInput');
 const chatForm = document.getElementById('chatForm');
@@ -1620,17 +1621,7 @@ const voiceNote = document.getElementById('chatVoice');
 const PLACEHOLDER = 'Ask in English or Hinglish…';
 
 let rec = null;          // the recording in progress, if any
-let drop = false;        // this recording ends without sending (panel closed, tab hidden)
-
-/* the browser's own error text, said in words that tell him what to do */
-function friendly(message) {
-  const m = String(message || '');
-  if (/decode audio/i.test(m)) return 'Recording theek se save nahi hui — dobara try karo.';
-  if (/MediaRecorder/i.test(m)) return 'Mic se record nahi ho paya — dobara try karo.';
-  if (/awaaz nahi aayi|khaali/i.test(m)) return 'Mic se awaaz nahi aayi — mic ke paas bolke dobara try karo.';
-  if (/not ready|did not start|WebAssembly|cannot/i.test(m)) return 'Voice engine start nahi hua — page refresh karke dobara try karo.';
-  return 'Voice nahi chala: ' + m;
-}
+let drop = false;        // this recording ends without keeping the text (panel closed, tab hidden)
 
 function note(text) {
   voiceNote.textContent = text || '';
@@ -1649,14 +1640,18 @@ function setPhase(phase) {
     : PLACEHOLDER;
 }
 
-/* hand the transcript to the chat the way the Send button does */
-function send(text) {
-  chatInput.value = text;
-  if (typeof chatForm.requestSubmit === 'function') chatForm.requestSubmit();
-  else chatForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+/* the browser's own error text, said in words that tell him what to do */
+function friendly(message) {
+  const m = String(message || '');
+  if (/NotAllowedError|Permission/i.test(m)) return 'Mic ki permission nahi mili — browser me allow karke dobara dabao.';
+  if (/NotFoundError|Requested device/i.test(m)) return 'Is device par mic nahi mila — phone ka mic check karo.';
+  if (/awaaz nahi aayi|khaali/i.test(m)) return 'Mic se awaaz nahi aayi — mic ke paas bolke dobara try karo.';
+  if (/NotReadableError|TrackStart/i.test(m)) return 'Mic kisi aur app me busy hai — use band karke dobara try karo.';
+  if (/engine did not start|WebAssembly|cannot/i.test(m)) return 'Voice engine start nahi hua — page refresh karke dobara try karo.';
+  return 'Voice nahi chala: ' + m;
 }
 
-/* stop the recording; keep = false throws the transcript away (a closed panel is not a question) */
+/* stop the recording; keep = false throws the text away (a closed panel is not a question) */
 function finish(keep) {
   if (!rec) return;
   drop = !keep;
@@ -1674,14 +1669,16 @@ micBtn.addEventListener('click', async () => {
     r = await createRecognizer({ lang: 'hi' });
     rec = r;
     r.on('state', state => {
-      if (state === 'recording') { setPhase('listening'); note(''); }
-      else if (state === 'transcribing') setPhase('finishing');
+      if (state === 'listening') { setPhase('listening'); note(''); }
+      else if (state === 'silent') note('Mic se awaaz nahi aa rahi — phone me mic allow hai na? Dobara try karo.');
+      else if (state === 'loading') note('Pehli baar voice model download ho raha hai — abhi bolte raho, text baad me aayega.');
+      else if (state === 'finishing') setPhase('finishing');
     });
     r.on('progress', part => {
-      if (rec !== r) return;
-      note(part.phase === 'model'
-        ? 'Voice model download ho raha hai: ' + Math.round(part.done * 100) + '% — ek hi baar hota hai, abhi bolte raho.'
-        : 'Text likh raha hoon… ' + Math.round(part.done * 100) + '%');
+      if (rec === r) note('Voice model download ho raha hai: ' + Math.round(part * 100) + '% — ek hi baar hota hai, phir saved rehta hai.');
+    });
+    r.on('partial', text => {
+      if (rec === r && text) chatInput.value = text;
     });
     r.on('final', text => {
       const said = drop ? '' : (text || '').trim();
@@ -1689,7 +1686,8 @@ micBtn.addEventListener('click', async () => {
       drop = false;
       if (wasCurrent) rec = null;
       if (wasCurrent || !rec) setPhase('idle');
-      if (said) { note(''); chatInput.value = said; chatInput.focus(); return; }
+      note('');
+      if (said) { chatInput.value = said; chatInput.focus(); return; }   /* Send is his to press */
       chatInput.value = '';
       if (!chatPanel.hidden && wasCurrent) note('Kuch sunai nahi diya — mic ke paas bolke dobara try karo.');
     });
@@ -1702,15 +1700,12 @@ micBtn.addEventListener('click', async () => {
   } catch (err) {
     if (rec === r) rec = null;
     setPhase('idle');
-    const name = err && err.name ? err.name : '';
-    note(name === 'NotAllowedError'
-      ? 'Mic ki permission nahi mili — browser me allow karke dobara dabao.'
-      : friendly(err && err.message ? err.message : String(err)));
+    note(friendly(err && err.message ? err.message : err));
     if (r) r.stop();
   }
 });
 
-/* a recording never outlives the panel or the tab, and closing the panel does not ask a question */
+/* a recording never outlives the panel or the tab, and closing the panel keeps no text */
 document.getElementById('chatClose').addEventListener('click', () => finish(false));
 document.addEventListener('visibilitychange', () => { if (document.hidden) finish(false); });
 </script>
