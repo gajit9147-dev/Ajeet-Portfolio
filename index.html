@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ajeet Gupta — Full-Stack & Generative AI Developer">
 <meta property="og:description" content="Building AroyGo — QR ordering for small restaurants. Projects, gallery and achievements.">
-<meta property="og:url" content="https://ajeetgupta.vercel.app/">
+<meta property="og:url" content="https://ajeet-portfolio-e3c3.vercel.app/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23171713'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='bold' fill='%23fbfbfa' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 
@@ -313,6 +313,8 @@ html.chat-open nav.top{padding-right:var(--chat-sbw,0px)}
 .chat-form input{flex:1;min-width:0;font:inherit;font-size:.95rem;color:var(--ink);background:var(--surface);
   border:1px solid var(--line);border-radius:999px;padding:12px 17px;min-height:48px}
 .chat-form input::placeholder{color:var(--faint)}
+.chat-mic{font:inherit;font-size:1rem;background:var(--surface);color:var(--ink);cursor:pointer;border:1px solid var(--line);border-radius:999px;width:48px;min-height:48px;flex:none}
+.chat-mic.listening{background:var(--accent);color:#fff;border-color:var(--accent)}
 .chat-send{font:inherit;font-weight:600;font-size:.92rem;background:var(--ink);color:var(--bg);cursor:pointer;
   border:1px solid var(--ink);border-radius:999px;padding:12px 19px;min-height:48px;flex:none}
 .chat-send:hover{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -576,32 +578,6 @@ html,body{max-width:100%;overflow-x:hidden}
       </a>
     </div>
 
-    <article class="featured reveal" style="margin-top:clamp(48px,8vh,80px);border-top:1px solid var(--line);padding-top:clamp(36px,6vh,56px)">
-      <div>
-        <p class="kicker"><b>Live demo</b> · speech to text</p>
-        <h3>Talk, and the transcript appears <span class="serif-i">inside your browser</span></h3>
-        <p>Telegram open-sourced TinyASR, a speech recognition model small enough to run on the device
-          instead of a server. I took its WebAssembly build and wired it into this site: press record,
-          speak, and read what it heard. <strong>Your audio never leaves the tab</strong>: the model runs
-          inside it, not on a server of mine.</p>
-        <p>75 languages, English and Hindi included. Choose one, or let the page work out which language
-          you're speaking. The first use of a language downloads its model, about 30 MB, so give it a
-          moment before you talk. On a slow laptop the words can arrive a beat behind you.</p>
-        <div class="proj-links">
-          <a class="text-link" href="tinyasr.html">Open the demo ↗</a>
-          <a class="text-link" href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">The model on GitHub ↗</a>
-        </div>
-      </div>
-      <div>
-        <dl class="meta-table">
-          <div><dt>Model</dt><dd>TinyASR, quantized, about 30 MB per language</dd></div>
-          <div><dt>Runs</dt><dd>In the browser, WebAssembly</dd></div>
-          <div><dt>Licence</dt><dd>Apache 2.0</dd></div>
-          <div><dt>My part</dt><dd>The page and the integration</dd></div>
-        </dl>
-      </div>
-    </article>
-
     <p class="more-line reveal">There's more where that came from — <strong>41 repositories</strong> of
       experiments, hackathon builds and half-finished ideas on
       <a href="https://github.com/gajit9147-dev" target="_blank" rel="noopener">my GitHub</a>.</p>
@@ -811,6 +787,7 @@ html,body{max-width:100%;overflow-x:hidden}
   </div>
   <form class="chat-form" id="chatForm">
     <input id="chatInput" type="text" placeholder="Ask in English or Hinglish…" autocomplete="off" aria-label="Ask Ajeet.ai a question">
+    <button class="chat-mic" id="chatMic" type="button" aria-label="Ask by voice (TinyASR, on-device)">🎙</button>
     <button class="chat-send" type="submit">Send</button>
   </form>
 </div>
@@ -1628,6 +1605,25 @@ b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttr
 m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){m.classList.remove("open");b.textContent="\u2630";});});
 document.addEventListener("click",function(e){if(m.classList.contains("open")&&!m.contains(e.target)&&e.target!==b){m.classList.remove("open");b.textContent="\u2630";}});
 })();
+</script>
+<script type="module">
+const micBtn=document.getElementById('chatMic'), chatInput=document.getElementById('chatInput');
+let mic=null, listening=false;
+micBtn.addEventListener('click', async () => {
+  if (listening && mic) { await mic.stop(); listening=false; micBtn.classList.remove('listening'); micBtn.textContent='🎙'; return; }
+  try {
+    micBtn.textContent='…'; chatInput.placeholder='Voice model load ho raha hai (pehli baar ~35 MB)…';
+    const { createRecognizer, wordsToText } = await import('https://cdn.jsdelivr.net/npm/tinyasr-web@0.5.2/dist/index.js');
+    mic = await createRecognizer({ lang: 'hi' });
+    mic.on('partial', w => { chatInput.value = wordsToText(w); });
+    mic.on('final', w => { chatInput.value = wordsToText(w); });
+    await mic.start();
+    listening=true; micBtn.classList.add('listening'); micBtn.textContent='■';
+    chatInput.placeholder='Bolo… rukne ke liye ■ dabao';
+  } catch(e) {
+    micBtn.textContent='🎙'; chatInput.placeholder='Voice nahi chala, type karke poochho…';
+  }
+});
 </script>
 </body>
 </html>
